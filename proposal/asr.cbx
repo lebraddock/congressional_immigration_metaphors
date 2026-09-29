@@ -1,0 +1,26 @@
+\ProvidesFile{asr.cbx}[2026/08/24 v1.0 ASR citation style for biblatex]
+
+% In-text citations for the ASR (American Sociological Review) style,
+% companion to asr.bbx. Reproduces the natbib \citeauthoryear-based
+% citations that asr.bst supplies via \bibitem's optional argument:
+% surname(s) + year, "and" between two authors, "et al." for three or
+% more (asr.bst's format.lab.names: more than 2 names -> "et al.").
+%
+%   \cite{key}        Smith 1990 / Smith and Doe 1990 / Smith et al. 1990
+%   \parencite{key}   (Smith 1990) / (Smith and Doe 1990) / (Smith et al. 1990)
+%   \textcite{key}    Smith (1990) / Smith and Doe (1990) / Smith et al. (1990)
+%
+% Multiple same-author/same-year entries are disambiguated with a/b/c
+% via biblatex's own extradate mechanism, exactly like asr.bst's
+% extra.label a/b/c suffixes.
+
+\RequireCitationStyle{authoryear}
+
+\ExecuteBibliographyOptions{%
+  maxcitenames=2,
+  mincitenames=1,
+  uniquename=false,
+  uniquelist=false,
+}
+
+\endinput

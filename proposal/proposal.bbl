@@ -1,0 +1,128 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global}
+    \entry{dellapostaPluralisticCollapseOil2020}{article}{}
+      \name{author}{1}{}{%
+        {{hash=1e47f3711d53f47e71a9ae9a8f6e6c36}{%
+           family={DellaPosta},
+           familyi={D\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {SAGE Publications Sage CA: Los Angeles, CA}%
+      }
+      \strng{namehash}{1e47f3711d53f47e71a9ae9a8f6e6c36}
+      \strng{fullhash}{1e47f3711d53f47e71a9ae9a8f6e6c36}
+      \strng{bibnamehash}{1e47f3711d53f47e71a9ae9a8f6e6c36}
+      \strng{authorbibnamehash}{1e47f3711d53f47e71a9ae9a8f6e6c36}
+      \strng{authornamehash}{1e47f3711d53f47e71a9ae9a8f6e6c36}
+      \strng{authorfullhash}{1e47f3711d53f47e71a9ae9a8f6e6c36}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{American Sociological Review}
+      \field{number}{3}
+      \field{shortjournal}{Am. Sociol. Rev.}
+      \field{title}{Pluralistic Collapse: {{The}} “Oil Spill” Model of Mass Opinion Polarization}
+      \field{volume}{85}
+      \field{year}{2020}
+      \field{dateera}{ce}
+      \field{pages}{507\bibrangedash 536}
+      \range{pages}{30}
+    \endentry
+    \entry{denoraMusicTechnologySelf1999}{article}{}
+      \name{author}{1}{}{%
+        {{hash=ea765036e6c19b2f4ac969d43d5a790a}{%
+           family={DeNora},
+           familyi={D\bibinitperiod},
+           given={Tia},
+           giveni={T\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{ea765036e6c19b2f4ac969d43d5a790a}
+      \strng{fullhash}{ea765036e6c19b2f4ac969d43d5a790a}
+      \strng{bibnamehash}{ea765036e6c19b2f4ac969d43d5a790a}
+      \strng{authorbibnamehash}{ea765036e6c19b2f4ac969d43d5a790a}
+      \strng{authornamehash}{ea765036e6c19b2f4ac969d43d5a790a}
+      \strng{authorfullhash}{ea765036e6c19b2f4ac969d43d5a790a}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Poetics}
+      \field{number}{1}
+      \field{title}{Music as a Technology of the Self}
+      \field{volume}{27}
+      \field{year}{1999}
+      \field{dateera}{ce}
+      \field{pages}{31\bibrangedash 56}
+      \range{pages}{26}
+    \endentry
+    \entry{rawlingsPolarizationPopularCulture2024}{article}{}
+      \name{author}{2}{}{%
+        {{hash=584c4fa0205f6a7e659d2290dbd208b4}{%
+           family={Rawlings},
+           familyi={R\bibinitperiod},
+           given={Craig\bibnamedelima M.},
+           giveni={C\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=a18387fe2649b9b9145f640219bdf1ee}{%
+           family={Childress},
+           familyi={C\bibinitperiod},
+           given={Clayton},
+           giveni={C\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Oxford University Press}%
+      }
+      \strng{namehash}{fd7c5fab32ac78a84fc239565c95e3e6}
+      \strng{fullhash}{fd7c5fab32ac78a84fc239565c95e3e6}
+      \strng{bibnamehash}{fd7c5fab32ac78a84fc239565c95e3e6}
+      \strng{authorbibnamehash}{fd7c5fab32ac78a84fc239565c95e3e6}
+      \strng{authornamehash}{fd7c5fab32ac78a84fc239565c95e3e6}
+      \strng{authorfullhash}{fd7c5fab32ac78a84fc239565c95e3e6}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Social Forces}
+      \field{number}{4}
+      \field{shortjournal}{Soc. Forces}
+      \field{title}{The Polarization of Popular Culture: {{Tracing}} the Size, Shape, and Depth of the “Oil Spill”}
+      \field{volume}{102}
+      \field{year}{2024}
+      \field{dateera}{ce}
+      \field{pages}{1582\bibrangedash 1607}
+      \range{pages}{26}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+
