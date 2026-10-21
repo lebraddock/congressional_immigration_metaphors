@@ -2359,12 +2359,18 @@
   <!-- CITATION DATA -->
   <!-- SECTION 0 -->
   <bcf:bibdata section="0">
-    <bcf:datasource type="file" datatype="bibtex" glob="false">/home/cam/Documents/school/2026_winter/soc_culture/final_project/cultural_soc_final.bib</bcf:datasource>
+    <bcf:datasource type="file" datatype="bibtex" glob="false">/home/cam/Documents/grad_school/2026_fall/950_COMP_SOC/congressional_immigration_metaphors/metaphors.bib</bcf:datasource>
   </bcf:bibdata>
   <bcf:section number="0">
-    <bcf:citekey order="1" intorder="1">rawlingsPolarizationPopularCulture2024</bcf:citekey>
-    <bcf:citekey order="1" intorder="2">dellapostaPluralisticCollapseOil2020</bcf:citekey>
-    <bcf:citekey order="2" intorder="1">denoraMusicTechnologySelf1999</bcf:citekey>
+    <bcf:citekey order="1" intorder="1">Lakoff1980-LAKMWL</bcf:citekey>
+    <bcf:citekey order="2" intorder="1">landau2014like</bcf:citekey>
+    <bcf:citekey order="3" intorder="1">thibodeau2011metaphors</bcf:citekey>
+    <bcf:citekey order="4" intorder="1">zotero-item-208</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">utsumi2011computational</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">utsumi2011computational</bcf:citekey>
+    <bcf:citekey order="7" intorder="1">utsumi2011computational</bcf:citekey>
+    <bcf:citekey order="8" intorder="1">khodak-etal-2018-la</bcf:citekey>
+    <bcf:citekey order="9" intorder="1">taylor2021metaphors</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nyt">

@@ -19,108 +19,339 @@
 
 \refsection{0}
   \datalist[entry]{nyt/global//global/global}
-    \entry{dellapostaPluralisticCollapseOil2020}{article}{}
-      \name{author}{1}{}{%
-        {{hash=1e47f3711d53f47e71a9ae9a8f6e6c36}{%
-           family={DellaPosta},
-           familyi={D\bibinitperiod},
-           given={Daniel},
-           giveni={D\bibinitperiod}}}%
+    \entry{zotero-item-208}{dataset}{}
+      \name{author}{3}{}{%
+        {{hash=7f632dc67b8bd2566eae625ec44fafd0}{%
+           family={Gentzkow},
+           familyi={G\bibinitperiod},
+           given={Matthew},
+           giveni={M\bibinitperiod}}}%
+        {{hash=9c79dd8f85eed6a02cd9ccbc44c47c51}{%
+           family={Shapiro},
+           familyi={S\bibinitperiod},
+           given={Jesse\bibnamedelima M.},
+           giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=16e5ccc34f2ccb8bb3c2e92bb0f64013}{%
+           family={Taddy},
+           familyi={T\bibinitperiod},
+           given={Matt},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Palo Alto, CA}%
       }
       \list{publisher}{1}{%
-        {SAGE Publications Sage CA: Los Angeles, CA}%
+        {Stanford Libraries}%
       }
-      \strng{namehash}{1e47f3711d53f47e71a9ae9a8f6e6c36}
-      \strng{fullhash}{1e47f3711d53f47e71a9ae9a8f6e6c36}
-      \strng{bibnamehash}{1e47f3711d53f47e71a9ae9a8f6e6c36}
-      \strng{authorbibnamehash}{1e47f3711d53f47e71a9ae9a8f6e6c36}
-      \strng{authornamehash}{1e47f3711d53f47e71a9ae9a8f6e6c36}
-      \strng{authorfullhash}{1e47f3711d53f47e71a9ae9a8f6e6c36}
-      \field{sortinit}{D}
-      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \strng{namehash}{300bb1d59239c5d8ae741096e3c6cc08}
+      \strng{fullhash}{e346272ed3ed92f3440e33dd0c53aa5e}
+      \strng{bibnamehash}{e346272ed3ed92f3440e33dd0c53aa5e}
+      \strng{authorbibnamehash}{e346272ed3ed92f3440e33dd0c53aa5e}
+      \strng{authornamehash}{300bb1d59239c5d8ae741096e3c6cc08}
+      \strng{authorfullhash}{e346272ed3ed92f3440e33dd0c53aa5e}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{American Sociological Review}
-      \field{number}{3}
-      \field{shortjournal}{Am. Sociol. Rev.}
-      \field{title}{Pluralistic Collapse: {{The}} “Oil Spill” Model of Mass Opinion Polarization}
-      \field{volume}{85}
-      \field{year}{2020}
+      \field{title}{Congressional {{Record}} for the 43rd-114th {{Congresses}}: {{Parsed Speeches}} and {{Phrase Counts}}.}
+      \field{year}{2018}
       \field{dateera}{ce}
-      \field{pages}{507\bibrangedash 536}
-      \range{pages}{30}
+      \verb{urlraw}
+      \verb https://data.stanford.edu/congress_text
+      \endverb
+      \verb{url}
+      \verb https://data.stanford.edu/congress_text
+      \endverb
     \endentry
-    \entry{denoraMusicTechnologySelf1999}{article}{}
-      \name{author}{1}{}{%
-        {{hash=ea765036e6c19b2f4ac969d43d5a790a}{%
-           family={DeNora},
-           familyi={D\bibinitperiod},
-           given={Tia},
+    \entry{khodak-etal-2018-la}{inproceedings}{}
+      \name{author}{6}{}{%
+        {{hash=9321b4e90c2fd1051c138192a45c6ea9}{%
+           family={Khodak},
+           familyi={K\bibinitperiod},
+           given={Mikhail},
+           giveni={M\bibinitperiod}}}%
+        {{hash=df0d188817eb59196f20b391c4e5080f}{%
+           family={Saunshi},
+           familyi={S\bibinitperiod},
+           given={Nikunj},
+           giveni={N\bibinitperiod}}}%
+        {{hash=d5fb1ed54b449391f816658687f0db72}{%
+           family={Liang},
+           familyi={L\bibinitperiod},
+           given={Yingyu},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=5bd4a91e09b499d15e82bc929acf1e34}{%
+           family={Ma},
+           familyi={M\bibinitperiod},
+           given={Tengyu},
            giveni={T\bibinitperiod}}}%
+        {{hash=e427af7d6363f6b3a00d558044c534c5}{%
+           family={Stewart},
+           familyi={S\bibinitperiod},
+           given={Brandon},
+           giveni={B\bibinitperiod}}}%
+        {{hash=8e08b59145b9531815169c7ed0a0b055}{%
+           family={Arora},
+           familyi={A\bibinitperiod},
+           given={Sanjeev},
+           giveni={S\bibinitperiod}}}%
+      }
+      \name{editor}{2}{}{%
+        {{hash=ea70b44be1920f6e8c379706bc7d047a}{%
+           family={Gurevych},
+           familyi={G\bibinitperiod},
+           given={Iryna},
+           giveni={I\bibinitperiod}}}%
+        {{hash=e3085b34ce73d4eb1516551aa3eb4beb}{%
+           family={Miyao},
+           familyi={M\bibinitperiod},
+           given={Yusuke},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Melbourne, Australia}%
       }
       \list{publisher}{1}{%
-        {Elsevier}%
+        {Association for Computational Linguistics}%
       }
-      \strng{namehash}{ea765036e6c19b2f4ac969d43d5a790a}
-      \strng{fullhash}{ea765036e6c19b2f4ac969d43d5a790a}
-      \strng{bibnamehash}{ea765036e6c19b2f4ac969d43d5a790a}
-      \strng{authorbibnamehash}{ea765036e6c19b2f4ac969d43d5a790a}
-      \strng{authornamehash}{ea765036e6c19b2f4ac969d43d5a790a}
-      \strng{authorfullhash}{ea765036e6c19b2f4ac969d43d5a790a}
-      \field{sortinit}{D}
-      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \strng{namehash}{8d3ecfa085003138ce8394bb85e39de5}
+      \strng{fullhash}{463dcec689de7e7532b1e3d2b185c007}
+      \strng{bibnamehash}{463dcec689de7e7532b1e3d2b185c007}
+      \strng{authorbibnamehash}{463dcec689de7e7532b1e3d2b185c007}
+      \strng{authornamehash}{8d3ecfa085003138ce8394bb85e39de5}
+      \strng{authorfullhash}{463dcec689de7e7532b1e3d2b185c007}
+      \strng{editorbibnamehash}{49872d3e2bf9fbad3a0eb3aab98db401}
+      \strng{editornamehash}{49872d3e2bf9fbad3a0eb3aab98db401}
+      \strng{editorfullhash}{49872d3e2bf9fbad3a0eb3aab98db401}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{Poetics}
-      \field{number}{1}
-      \field{title}{Music as a Technology of the Self}
-      \field{volume}{27}
-      \field{year}{1999}
+      \field{abstract}{Motivations like domain adaptation, transfer learning, and feature learning have fueled interest in inducing embeddings for rare or unseen words, n-grams, synsets, and other textual features. This paper introduces a la carte embedding, a simple and general alternative to the usual word2vec-based approaches for building such representations that is based upon recent theoretical results for GloVe-like embeddings. Our method relies mainly on a linear transformation that is efficiently learnable using pretrained word vectors and linear regression. This transform is applicable on the fly in the future when a new text feature or rare word is encountered, even if only a single usage example is available. We introduce a new dataset showing how the a la carte method requires fewer examples of words in context to learn high-quality embeddings and we obtain state-of-the-art results on a nonce task and some unsupervised document classification tasks.}
+      \field{booktitle}{Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1: {{Long}} Papers)}
+      \field{month}{7}
+      \field{title}{A La Carte Embedding: {{Cheap}} but Effective Induction of Semantic Feature Vectors}
+      \field{year}{2018}
       \field{dateera}{ce}
-      \field{pages}{31\bibrangedash 56}
-      \range{pages}{26}
+      \field{pages}{12\bibrangedash 22}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.18653/v1/P18-1002
+      \endverb
+      \verb{file}
+      \verb /home/cam/Zotero/storage/QQVEMPRN/Khodak et al. - 2018 - A la carte embedding Cheap but effective induction of semantic feature vectors.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://aclanthology.org/P18-1002/
+      \endverb
+      \verb{url}
+      \verb https://aclanthology.org/P18-1002/
+      \endverb
     \endentry
-    \entry{rawlingsPolarizationPopularCulture2024}{article}{}
+    \entry{Lakoff1980-LAKMWL}{book}{}
       \name{author}{2}{}{%
-        {{hash=584c4fa0205f6a7e659d2290dbd208b4}{%
-           family={Rawlings},
-           familyi={R\bibinitperiod},
-           given={Craig\bibnamedelima M.},
-           giveni={C\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
-        {{hash=a18387fe2649b9b9145f640219bdf1ee}{%
-           family={Childress},
-           familyi={C\bibinitperiod},
-           given={Clayton},
+        {{hash=2deed924611887bd7d95ba87f5720dda}{%
+           family={Lakoff},
+           familyi={L\bibinitperiod},
+           given={George},
+           giveni={G\bibinitperiod}}}%
+        {{hash=36abc6d98046449ff16c432759b3fcd6}{%
+           family={Johnson},
+           familyi={J\bibinitperiod},
+           given={Mark},
+           giveni={M\bibinitperiod}}}%
+      }
+      \name{editor}{1}{}{%
+        {{hash=36abc6d98046449ff16c432759b3fcd6}{%
+           family={Johnson},
+           familyi={J\bibinitperiod},
+           given={Mark},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Chicago}%
+      }
+      \list{publisher}{1}{%
+        {University of Chicago Press}%
+      }
+      \strng{namehash}{eb87ec3e435b61d051e920b6e48fdb76}
+      \strng{fullhash}{eb87ec3e435b61d051e920b6e48fdb76}
+      \strng{bibnamehash}{eb87ec3e435b61d051e920b6e48fdb76}
+      \strng{authorbibnamehash}{eb87ec3e435b61d051e920b6e48fdb76}
+      \strng{authornamehash}{eb87ec3e435b61d051e920b6e48fdb76}
+      \strng{authorfullhash}{eb87ec3e435b61d051e920b6e48fdb76}
+      \strng{editorbibnamehash}{36abc6d98046449ff16c432759b3fcd6}
+      \strng{editornamehash}{36abc6d98046449ff16c432759b3fcd6}
+      \strng{editorfullhash}{36abc6d98046449ff16c432759b3fcd6}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Metaphors We Live By}
+      \field{year}{1980}
+      \field{dateera}{ce}
+      \verb{file}
+      \verb /home/cam/Zotero/storage/IAFTNGVS/Lakoff and Johnson - 1980 - Metaphors we live by.pdf
+      \endverb
+    \endentry
+    \entry{landau2014like}{article}{}
+      \name{author}{2}{}{%
+        {{hash=7d573720f08712767131a6284d3cf57f}{%
+           family={Landau},
+           familyi={L\bibinitperiod},
+           given={Mark\bibnamedelima J},
+           giveni={M\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=64ef24c0ad9b7292eb2a4e6ce238e918}{%
+           family={Keefer},
+           familyi={K\bibinitperiod},
+           given={Lucas\bibnamedelima A},
+           giveni={L\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Wiley Online Library}%
+      }
+      \strng{namehash}{84ae88a9341e921eaa57d11cbf998905}
+      \strng{fullhash}{84ae88a9341e921eaa57d11cbf998905}
+      \strng{bibnamehash}{84ae88a9341e921eaa57d11cbf998905}
+      \strng{authorbibnamehash}{84ae88a9341e921eaa57d11cbf998905}
+      \strng{authornamehash}{84ae88a9341e921eaa57d11cbf998905}
+      \strng{authorfullhash}{84ae88a9341e921eaa57d11cbf998905}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Social and Personality Psychology Compass}
+      \field{number}{8}
+      \field{shortjournal}{Soc. Personal. Psychol. Compass}
+      \field{title}{This Is like That: {{Metaphors}} in Public Discourse Shape Attitudes}
+      \field{volume}{8}
+      \field{year}{2014}
+      \field{dateera}{ce}
+      \field{pages}{463\bibrangedash 473}
+      \range{pages}{11}
+      \verb{file}
+      \verb /home/cam/Zotero/storage/DURY6ZPK/Landau and Keefer - 2014 - This is like that Metaphors in public discourse shape attitudes.pdf
+      \endverb
+    \endentry
+    \entry{taylor2021metaphors}{article}{}
+      \name{author}{1}{}{%
+        {{hash=cd3f709f1c969b3009f2175d0018c7eb}{%
+           family={Taylor},
+           familyi={T\bibinitperiod},
+           given={Charlotte},
            giveni={C\bibinitperiod}}}%
       }
       \list{publisher}{1}{%
-        {Oxford University Press}%
+        {Sage Publications Sage UK: London, England}%
       }
-      \strng{namehash}{fd7c5fab32ac78a84fc239565c95e3e6}
-      \strng{fullhash}{fd7c5fab32ac78a84fc239565c95e3e6}
-      \strng{bibnamehash}{fd7c5fab32ac78a84fc239565c95e3e6}
-      \strng{authorbibnamehash}{fd7c5fab32ac78a84fc239565c95e3e6}
-      \strng{authornamehash}{fd7c5fab32ac78a84fc239565c95e3e6}
-      \strng{authorfullhash}{fd7c5fab32ac78a84fc239565c95e3e6}
-      \field{sortinit}{R}
-      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \strng{namehash}{cd3f709f1c969b3009f2175d0018c7eb}
+      \strng{fullhash}{cd3f709f1c969b3009f2175d0018c7eb}
+      \strng{bibnamehash}{cd3f709f1c969b3009f2175d0018c7eb}
+      \strng{authorbibnamehash}{cd3f709f1c969b3009f2175d0018c7eb}
+      \strng{authornamehash}{cd3f709f1c969b3009f2175d0018c7eb}
+      \strng{authorfullhash}{cd3f709f1c969b3009f2175d0018c7eb}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{Social Forces}
+      \field{journaltitle}{Discourse \& Society}
       \field{number}{4}
-      \field{shortjournal}{Soc. Forces}
-      \field{title}{The Polarization of Popular Culture: {{Tracing}} the Size, Shape, and Depth of the “Oil Spill”}
-      \field{volume}{102}
-      \field{year}{2024}
+      \field{shortjournal}{Discourse Soc.}
+      \field{title}{Metaphors of Migration over Time}
+      \field{volume}{32}
+      \field{year}{2021}
       \field{dateera}{ce}
-      \field{pages}{1582\bibrangedash 1607}
-      \range{pages}{26}
+      \field{pages}{463\bibrangedash 481}
+      \range{pages}{19}
+      \verb{file}
+      \verb /home/cam/Zotero/storage/ASQUT6PV/Taylor - 2021 - Metaphors of migration over time.pdf
+      \endverb
+    \endentry
+    \entry{thibodeau2011metaphors}{article}{}
+      \name{author}{2}{}{%
+        {{hash=6c73262588d5efe8f40b37466f918dc5}{%
+           family={Thibodeau},
+           familyi={T\bibinitperiod},
+           given={Paul\bibnamedelima H},
+           giveni={P\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=f08ce708cc741badb18ca686ccc47404}{%
+           family={Boroditsky},
+           familyi={B\bibinitperiod},
+           given={Lera},
+           giveni={L\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Public Library of Science San Francisco, USA}%
+      }
+      \strng{namehash}{374423ebb7383b425a3405ab949124c7}
+      \strng{fullhash}{374423ebb7383b425a3405ab949124c7}
+      \strng{bibnamehash}{374423ebb7383b425a3405ab949124c7}
+      \strng{authorbibnamehash}{374423ebb7383b425a3405ab949124c7}
+      \strng{authornamehash}{374423ebb7383b425a3405ab949124c7}
+      \strng{authorfullhash}{374423ebb7383b425a3405ab949124c7}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{PloS one}
+      \field{number}{2}
+      \field{title}{Metaphors We Think with: {{The}} Role of Metaphor in Reasoning}
+      \field{volume}{6}
+      \field{year}{2011}
+      \field{dateera}{ce}
+      \field{pages}{e16782}
+      \range{pages}{-1}
+      \verb{file}
+      \verb /home/cam/Zotero/storage/GBWM3796/Thibodeau and Boroditsky - 2011 - Metaphors we think with The role of metaphor in reasoning.pdf
+      \endverb
+    \endentry
+    \entry{utsumi2011computational}{article}{}
+      \name{author}{1}{}{%
+        {{hash=88561ec18bcd5616274f981b10fa2fd8}{%
+           family={Utsumi},
+           familyi={U\bibinitperiod},
+           given={Akira},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Wiley Online Library}%
+      }
+      \strng{namehash}{88561ec18bcd5616274f981b10fa2fd8}
+      \strng{fullhash}{88561ec18bcd5616274f981b10fa2fd8}
+      \strng{bibnamehash}{88561ec18bcd5616274f981b10fa2fd8}
+      \strng{authorbibnamehash}{88561ec18bcd5616274f981b10fa2fd8}
+      \strng{authornamehash}{88561ec18bcd5616274f981b10fa2fd8}
+      \strng{authorfullhash}{88561ec18bcd5616274f981b10fa2fd8}
+      \field{sortinit}{U}
+      \field{sortinithash}{6901a00e45705986ee5e7ca9fd39adca}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Cognitive science}
+      \field{number}{2}
+      \field{shortjournal}{Cogn. Sci.}
+      \field{title}{Computational Exploration of Metaphor Comprehension Processes Using a Semantic Space Model}
+      \field{volume}{35}
+      \field{year}{2011}
+      \field{dateera}{ce}
+      \field{pages}{251\bibrangedash 296}
+      \range{pages}{46}
+      \verb{file}
+      \verb /home/cam/Zotero/storage/JP7U82S7/Utsumi - 2011 - Computational exploration of metaphor comprehension processes using a semantic space model.pdf
+      \endverb
     \endentry
   \enddatalist
 \endrefsection

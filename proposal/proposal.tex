@@ -26,36 +26,63 @@
 \titleformat{\subsubsection}
   {\normalfont\normalsize\itshape}{}{0pt}{\hspace{0.5in}}
 
-\addbibresource{/home/cam/Documents/school/2026_winter/soc_culture/final_project/cultural_soc_final.bib}  % path to your exported .bib
+\addbibresource{/home/cam/Documents/grad_school/2026_fall/950_COMP_SOC/congressional_immigration_metaphors/metaphors.bib}  % path to your exported .bib
 
 \begin{document}
 
-\begin{titlepage}
-  \centering
-  \vspace*{2in}
-  {\Large\textbf{A Flood of Changes: Tracking Conceptual Metaphors in 
-  Congressional Discourse.}\par}
-  \vspace{.25in}
-  {\large Cameron Braddock\par}
-  {\large SOCI 950 \par} 
-  {\large Dr. Thomas Davidson\par}
-   % add your course name here if needed
-  {\large Word Count: XXXX\par}
-\end{titlepage}
+% \begin{titlepage}
+%   \centering
+%   \vspace*{2in}
+%   {\Large\textbf{A Flood of Changes: Tracking Conceptual Metaphors in 
+%   Congressional Discourse.}\par}
+%   \vspace{.25in}
+%   {\large Cameron Braddock\par}
+%   {\large SOCI 950 \par} 
+%   {\large Dr. Thomas Davidson\par}
+%    % add your course name here if needed
+%   {\large Word Count: XXXX\par}
+% \end{titlepage}
 
-\newpage
+% \newpage
+
+
 % \begin{abstract}
 
 % Abstract Here
 
 % \end{abstract}
+\begin{center}
+\textbf{Metaphors we change by: tracking the use of conceptual metaphors in congressional discourse}
+\end{center}
 
 \section{Introduction}
+Metaphors are more than just figures of speech, but shape and define human thought processes \parencite{Lakoff1980-LAKMWL}. For example, the phrase "argument is war" reflects the way that we think about and engage in arguments --- arguments have winners, losers, attacks, and defenses. Metaphors function as conceptual maps, helping to make associations between familiar and unfamiliar topics. Conceptual metaphors are especially common in political discourse, where politicians and political commentators might use metaphors to describe a \textit{flood of immigrants} or a \textit{war on drugs.} Describing drug use as war, for example, underscores solutions that \textit{combat} drug use rather than \textit{cure} it \parencite{landau2014like}. Not only can metaphors describe how we think about different social processes, but they can also affect our own beliefs and practices. In one experiment, priming participants with different metaphors used to describe crime (crime is a beast/crime is a virus) changed their proposed solutions (enforcement/reform) \parencite{thibodeau2011metaphors}. Understanding the use of conceptual metaphors can provide insight into the processes that shape how we think about certain issues.
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nec augue sit amet lacus dapibus aliquam. Etiam vitae ligula viverra, porta ligula nec, condimentum purus \parencite{rawlingsPolarizationPopularCulture2024, dellapostaPluralisticCollapseOil2020}.  Sed molestie est nec mauris laoreet luctus. Fusce nec ligula arcu. Sed convallis interdum ante vel dictum. Suspendisse convallis vulputate arcu. Mauris imperdiet non mauris fermentum posuere. Ut vulputate magna eget laoreet vestibulum. In lobortis eros ut elit laoreet, in pretium neque fringilla. Phasellus nibh lectus, volutpat ut eleifend et, tristique sed quam. Quisque vel lorem eleifend neque mattis vulputate id eget felis. Fusce efficitur commodo nunc at vulputate. 
+\section{Research Question}
+The proposed research explores how politicians use conceptual metaphors related to immigration. The research questions being explored are as follows: Does the use of conceptual metaphors change over time, and does conceptual metaphor use vary by political party?
 
-lass aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Phasellus id turpis metus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Integer ac tincidunt massa, sit amet tempor quam. Aliquam gravida orci at diam hendrerit vulputate. Integer mollis, nibh at hendrerit sollicitudin, urna elit iaculis erat, et feugiat tortor purus sed enim. Aenean nec dictum magna, a pretium nunc. Curabitur vel vestibulum nulla \parencite{denoraMusicTechnologySelf1999}. ut viverra ligula. Maecenas bibendum aliquam mi, et facilisis orci interdum vel. Vestibulum lacinia non dui vitae posuere. Duis tincidunt velit ut sem blandit, eu maximus mi vestibulum. In vitae risus vitae ligula tincidunt placerat. Ut consectetur laoreet sapien, et volutpat ex consequat eget. Quisque risus nunc, faucibus ac volutpat nec, tincidunt sed eros. Praesent tincidunt vulputate arcu nec fringilla. Proin eget lorem lorem. 
+\section{Data}
+The data used in this project is a set of parsed speeches from the congressional record \parencite{zotero-item-208}, supplemented with scraped data. This dataset includes parsed speeches from the year 1875 through the year 2017, allowing the text to be easily classified as either Republican or Democrat. Because the dataset only goes through the final two years of the Obama presidency, the data will be supplemented by scraping the congressional record from \textit{congress.gov} to obtain data from the years 2018 - 2025. Considering changes to immigration policy and enforcement during President Trump's first and second term, it is believed that these years will provide valuable insight into the shifting use of conceptual metaphors. 
 
+\section{Methodology}
+The use of metaphors will be identified by comparing a vector representing a specific metaphor with an à la carte (ALC) embedding representing the specific use of a word in context. Word2vec will be used based on pretrained GloVe embeddings. Metaphor embeddings will be found using \citeauthor{utsumi2011computational}'s (\citeyear{utsumi2011computational}) strategy for identifying comparison metaphors. First, $k$ common neighbors between the metaphor's vehicle ($w_V$) and topic ($w_T$) will be computed by finding the smallest $i$ satisfying $|N_i (w_T) \cap N_i (w_V)| \geq k$, where $N$ are the nearest neighbors of each word vector. The metaphor vector is then calculated as the centroid of vectors $k$ and vector $v(w_T)$. This method is shown to be effective at measuring both the direction and mechanism of metaphors \parencite{utsumi2011computational}. 
+
+The cosine similarity between the ALC embedding for a topic word and the metaphor will be calculated to score metaphor usage. ALC embeddings provide word meaning by averaging the vectors for words \textit{around} the target word, weighting each word vector based on the word's frequency \parencite{khodak-etal-2018-la}. This method provides a vector representation for a word based on how it is used in context. For example, ALC embeddings can differentiate between the words \textit{clip} (hair clip) and \textit{clip} (video clip). By measuring a metaphor topic word in context, we can obtain a vector representation of the word based on each specific use. Calculating the cosine similarity between the ALC embedding for each word and the metaphor vector provides a score representing strength of metaphor usage.
+
+Seven metaphors identified by \textcite{taylor2021metaphors} related to migration will be used for analysis (see table 1). These metaphors have already been identified as common in migration discourse, and we can expect them to be prevalent within the congressional record dataset. A linear regression will be used to determine how the use of each metaphor has changed over time, with political party as a moderator.
+
+
+\begin{table}[ht]
+  \centering
+  \caption{Immigration Metaphors}
+  \begin{tabular}{ c | c }
+  \hline
+  Water/Flood & Animals \\ 
+  Commodity/Trade & Guests \\  
+  Weight & Invader/Enemy \\
+  Object
+  \end{tabular}
+\end{table}
 
 \newpage
 \printbibliography[title={References}]
