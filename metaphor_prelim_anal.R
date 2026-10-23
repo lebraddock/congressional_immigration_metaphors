@@ -2,6 +2,7 @@ library(word2vec)
 library(tidyverse)
 library(conText)
 library(data.table)
+library(tidytext)
 set.seed(42)
 
 setwd("~/Documents/grad_school/2026_fall/950_COMP_SOC/congressional_immigration_metaphors")
@@ -20,15 +21,16 @@ df_dem <- subset(df_comb, party == "D")
 # Read transform vectors
 transform <- readRDS("data/embeddings/glove_transform_enwiki_50.rds")
 
-# Read word vectors
+# Read word vectors, scale to vector length 1, only first 100,000
 glove <- setDT(read_delim("data/embeddings/glove_vectors_enwiki.txt",
                           delim = " ",
                           quote = "",
-                          skip = 1,
+                          n_max = 100000,
                           col_names = F,
                           col_types = cols()))
-dim(glove)
 glove <-  as.matrix(glove, rownames = 1)
+glove <- glove / sqrt(rowSums(glove^2))
+dim(glove)
 
 nearest <- function(x, n = 10) {
   if (is.character(x)) x <- glove[x, , drop = FALSE]
@@ -69,9 +71,12 @@ get_metaphor_vector <- function(vehicle, object, k = 5){
       }
     }
   }
+  print(word_list)
+  word_list[,2] <- as.numeric(word_list[,2])
+  print(word_list)
   word_list <- word_list[order(word_list[,2]),]
   top_k <- word_list[1:k,1]
-  return(centroid(rbind(object, top_k)))
+  return(centroid(c(object, top_k)))
 }
 
 met <- get_metaphor_vector("flood", "immigrant", 5)
@@ -81,17 +86,38 @@ compare_word <- function(met_vec, word){
   return (cosine_sim(met_vec, word_vec))
 }
 
-compare_word(met, "flood")
+compare_word(met, "immigrant")
 
+# perform an a la carte embedding
+# A is transformation matrix
+# u is average of words around the word. Lets do 3 on each side. 
+# v = Au
+# :)
 
+alc_embedding <- function(words){
+  mask_num <- trunc(length(words) / 2) + 1
+  mask <- words[-mask_num]
+  print(words[mask_num])
+  u <- centroid(mask)
+  v <-  transform %*% u
+  return(v)
+}
 
+met <- get_metaphor_vector("virus", "crime", 3)
 
+text = "the plague of crime that infects us"
+tidy <- strsplit(text, split = " ")[[1]]
+alc <- alc_embedding(tidy)
 
+cosine_sim(alc, met)
 
+text = "the problem of crime that ravages our"
+tidy <- strsplit(text, split = " ")[[1]]
+alc <- alc_embedding(tidy)
 
+cosine_sim(alc, met)
 
-
-
+word2vec_similarity(alc, glove, top_n = 10, type = "cosine")
 
 
 
