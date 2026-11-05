@@ -2,6 +2,9 @@
 .Rhistory
 .RData
 .Ruserdata
+.csv
 data
 clean_data
+embedded_data
 venv
+
