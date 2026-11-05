@@ -1,14 +1,14 @@
 # Fdb version 4
-["biber proposal"] 0 "proposal.bcf" "proposal.bbl" "proposal" 1790973990.48328 -1
-  "/home/cam/Documents/grad_school/2026_fall/950_COMP_SOC/congressional_immigration_metaphors/metaphors.bib" 1790965395.52894 4921 e9787d208fc5b4802caf90c83e3fbfc9 ""
-  "proposal.bcf" 1790973990.38223 108523 77c19d5e5431d0dedec2fbd0645223fd "pdflatex"
+["biber proposal"] 1793904495.95897 "proposal.bcf" "proposal.bbl" "proposal" 1793904498.16427 0
+  "/home/cam/Documents/grad_school/2026_fall/950_COMP_SOC/congressional_immigration_metaphors/metaphors.bib" 1793904071.94521 8522 68340249a50aa56dd521ce851c970eb3 ""
+  "proposal.bcf" 1793904498.10957 108523 77c19d5e5431d0dedec2fbd0645223fd "pdflatex"
   (generated)
   "proposal.bbl"
   "proposal.blg"
   (rewritten before read)
-["pdflatex"] 1790973989.13424 "/home/cam/Documents/grad_school/2026_fall/950_COMP_SOC/congressional_immigration_metaphors/proposal/proposal.tex" "proposal.pdf" "proposal" 1790973990.48406 0
+["pdflatex"] 1793904497.37859 "/home/cam/Documents/grad_school/2026_fall/950_COMP_SOC/congressional_immigration_metaphors/proposal/proposal.tex" "proposal.pdf" "proposal" 1793904498.16458 0
   "/etc/texmf/web2c/texmf.cnf" 1786117521.28532 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/cam/Documents/grad_school/2026_fall/950_COMP_SOC/congressional_immigration_metaphors/proposal/proposal.tex" 1790973988.85122 6162 6b860d020bc90ce50c38644b3b952007 ""
+  "/home/cam/Documents/grad_school/2026_fall/950_COMP_SOC/congressional_immigration_metaphors/proposal/proposal.tex" 1790974020.89544 6162 6b860d020bc90ce50c38644b3b952007 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm" 1136768653 1324 c910af8c371558dc20f2d7822f66fe64 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmcsc10.tfm" 1136768653 1300 63a6111ee6274895728663cf4b4e7e81 ""
@@ -81,10 +81,10 @@
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1786117594 8211160 726ada6dd2b4378398604a063707e5b5 ""
   "asr.bbx" 1787601529.46303 12403 d36df7dcfa36795164d338ce388934d7 ""
   "asr.cbx" 1787601530.79208 975 1fe1f55e87affffa9ff639baeb636fc1 ""
-  "proposal.aux" 1790973990.37923 2208 38ad5a21675e051d891ecc64446668b6 "pdflatex"
-  "proposal.bbl" 1790964079.05297 14777 a22dc0dfacca375f87d4a14675ca89ba "biber proposal"
-  "proposal.run.xml" 1790973990.38323 2483 b17f8aa91db92481ef89b370d265cfe6 "pdflatex"
-  "proposal.tex" 1790973988.85122 6162 6b860d020bc90ce50c38644b3b952007 ""
+  "proposal.aux" 1793904498.10857 2208 fc559c33f43d1e213e571ee74e5b9365 "pdflatex"
+  "proposal.bbl" 1793904496.6486 17463 e6fc632b3802453a7f9dfb90a54f74c1 "biber proposal"
+  "proposal.run.xml" 1793904498.11056 2483 b17f8aa91db92481ef89b370d265cfe6 "pdflatex"
+  "proposal.tex" 1790974020.89544 6162 6b860d020bc90ce50c38644b3b952007 ""
   (generated)
   "proposal.aux"
   "proposal.bcf"

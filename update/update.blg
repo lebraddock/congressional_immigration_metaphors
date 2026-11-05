@@ -1,0 +1,15 @@
+[0] Config.pm:307> INFO - This is Biber 2.19
+[0] Config.pm:310> INFO - Logfile is 'update.blg'
+[60] biber:340> INFO - === Thu Nov  5, 2026, 16:42:26
+[74] Biber.pm:419> INFO - Reading 'update.bcf'
+[118] Biber.pm:979> INFO - Found 3 citekeys in bib section 0
+[128] Biber.pm:4419> INFO - Processing section 0
+[136] Biber.pm:4610> INFO - Looking for bibtex file '/home/cam/Documents/grad_school/2026_fall/950_COMP_SOC/congressional_immigration_metaphors/metaphors.bib' for section 0
+[137] bibtex.pm:1713> INFO - LaTeX decoding ...
+[147] bibtex.pm:1519> INFO - Found BibTeX data source '/home/cam/Documents/grad_school/2026_fall/950_COMP_SOC/congressional_immigration_metaphors/metaphors.bib'
+[279] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[279] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[280] Biber.pm:4239> INFO - Sorting list 'nyt/global//global/global' of type 'entry' with template 'nyt' and locale 'en-US'
+[280] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
+[289] bbl.pm:660> INFO - Writing 'update.bbl' with encoding 'UTF-8'
+[295] bbl.pm:763> INFO - Output to update.bbl

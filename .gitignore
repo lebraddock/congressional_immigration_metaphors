@@ -3,6 +3,7 @@
 .RData
 .Ruserdata
 .csv
+.bib
 data
 clean_data
 embedded_data

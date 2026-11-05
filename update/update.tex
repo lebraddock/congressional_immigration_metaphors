@@ -1,0 +1,114 @@
+\documentclass[12pt]{article}
+
+\usepackage[style=asr]{biblatex}
+
+% 1 in margins
+\usepackage[margin=1in]{geometry}
+
+% double spaced, left justified, indent paragraph
+\usepackage{setspace}
+\doublespacing
+\raggedright
+\usepackage{indentfirst}
+\setlength{\parindent}{36pt}
+
+\usepackage{graphicx} % insert graphics
+\usepackage{booktabs} % better looking tables
+\usepackage{dcolumn} % align numbers on column decimal point
+\usepackage{array}
+\usepackage{float}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\normalsize\uppercase}{}{0pt}{}
+\titleformat{\subsection}
+  {\normalfont\normalsize\itshape}{}{0pt}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\itshape}{}{0pt}{\hspace{0.5in}}
+
+\addbibresource{/home/cam/Documents/grad_school/2026_fall/950_COMP_SOC/congressional_immigration_metaphors/metaphors.bib}  % path to your exported .bib
+
+\graphicspath{{home/cam/Documents/grad_school/2026_fall/950_COMP_SOC/congressional_immigration_metaphors/graphics}}
+
+\begin{document}
+
+% \begin{titlepage}
+%   \centering
+%   \vspace*{2in}
+%   {\Large\textbf{A Flood of Changes: Tracking Conceptual Metaphors in 
+%   Congressional Discourse.}\par}
+%   \vspace{.25in}
+%   {\large Cameron Braddock\par}
+%   {\large SOCI 950 \par} 
+%   {\large Dr. Thomas Davidson\par}
+%    % add your course name here if needed
+%   {\large Word Count: XXXX\par}
+% \end{titlepage}
+
+% \newpage
+
+
+% \begin{abstract}
+
+% Abstract Here
+
+% \end{abstract}
+\begin{center}
+\textbf{Update: Metaphors we change by: tracking the use of conceptual metaphors in congressional discourse}
+\end{center}
+
+\section{Data Collection}
+The data used was a collection of the Congressional Record put together by \textcite{zotero-item-208}. In order to have a more reasonable time frame than the one initially proposed, I have decided to analyze data from the 90th (1967 - 1969) to the 111th congress (2009 - 2011). This time frame will allow me to analyze long term trends while still using similar language. Given the scope of the class project, I do not believe it will be practical to scrape more recent Congressional Records and clean it to the same level as \textcite{zotero-item-208}. 
+
+To make the data more suitable for a metaphor analysis, the paragraphs from the original dataset were first tokenized into sentences using the pySBD tokenizer in python \parencite{sadvilkar-neumann-2020-pysbd}. Then, a keyword search was used to identify sentences that talked about migration and immigration. The keywords used were as follows: immigrant, immigration, migrant, migration, illegal alien, and undocumented. 112,565 total sentences were flagged as being about immigration.
+
+\section{Data Analysis}
+The goal of the project is to use labeled data to evaluate the effectiveness of different approaches of identifying conceptual metaphors. In order to create a dataset of ground-truth data, I am using unsupervised learning methods to identify possible metaphor uses that can be used in a selective train and test dataset. The rate of usage of conceptual metaphors in the Congressional Record is low, so using these methods will allow me to more easily identify valid training and test data. By using an unsupervised learning method to obtain a \textit{rough} estimate of metaphor usage, I will be better able to train a model to precisely identify metaphor usage.
+
+The method of comparing a word's \textit{a la carte} embedding with a metaphor vector proposed in my project proposal was not very effective at identify metaphor use. Instead, each sentence was encoded using Google's EmbeddingGemma 300m paramteter model \parencite{embedding_gemma_2025} and then compared to an encoding of the metaphor (Ex: migrants are water, migrants are animals, etc) using cosine similarity. I flagged a piece of text as using a specific metaphor if the cosine similarity of that metaphor is 10\% greater than the max cosine similarity of all other metaphors. For example, if the text "migrants poured into the country" has a cosine similarity of .65 with the metaphor "migrants are water" and the next highest metaphor cosine similarity is .55, then the sentence would be flagged as belonging to the metaphor "migrants are water." Table 1 provides summary statistics for the 7 metaphors tested.
+
+Looking at the flagged sentences highlights both the successes, and flaws, of this analytical approach. For example, the following sentences were flagged as the metaphor "migrants are water." 
+
+
+\begin{center}
+    \begin{minipage}{0.8\textwidth}
+        \textit{1: The migration of salmon and steelhead trout to the headwaters of the Salmon River reaches into the proposed recreation area.}
+
+        \textit{2: Waterfowl are abundant during their migrations.}
+    \end{minipage}
+\end{center}
+
+While the text is clearly part of a discussion on animal migration patterns, it is easy to see how a simple model might find this text similar to the target metaphor text. The embedding model was effective in finding related text, but struggled in identifying the nuances of a metaphor. Still, the results have some interesting findings. Usage of the metaphor "migrants are enemies" appears to have increased over time. This result is visualized in figure 1 below. However, the classification model needs to be greatly improved before any conclusions can be drawn.
+
+\section{Next Steps}
+
+Because I already have the code for my current analytical approach, I first plan on trying the same approach on a different conceptual metaphor, "crime is a beast" vs "crime is a virus." These metaphors may be more present in the text than metaphors of migration, making it more suitable for conceptual metaphor identification. Additionally, trying to identify two metaphors may be an easier starting point for developing a methodology than trying to identify seven. These results will shape my decision to continue identifying metaphors of immigration or to shift to identifying metaphors of crime.
+
+A different analytical approach will be necessary for more accurately identifying the use of conceptual metaphors in text. My plan is to use an LLM, likely Qwen3.5-9B, to provide a more in-depth analysis of each metaphor. When quantized to 4 bits this model is able to fit on an 8GB graphics card while still providing good performance. This LLM identification approach will be compared to a supervised learning approach. Each piece of text will be classified using a 2-layer neural network trained on text embeddings, providing an interesting comparison in the effectiveness of zero-shot LLM classification versus a supervised learning approach.
+
+\begin{table}[H]
+  \centering
+  \small                          
+  \setlength{\tabcolsep}{20pt}     
+  \renewcommand{\arraystretch}{1.2}  
+  \caption{Metaphor counts}
+  \label{tab:metaphor}
+  \input{../graphics/update_table1.tex}
+  \par\vspace{2pt}
+  {\footnotesize \textit{N:} 112,565}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \caption{}
+    \label{fig:graph1}
+    \includegraphics[width=0.9\textwidth]{../graphics/update_graph1.png}
+\end{figure}
+
+\section{AI Usage}
+AI was used primarily in 3 ways. First, I used claude to help alter my embedding model to run more efficiently by batching the data and to be able to run on a GPU using torch. Second, I generated a GUI to be used when manually classifying the training data. Third, I used claude to help debug LaTeX issues with this document. No AI was used in the writing of this document.
+
+
+\newpage
+\printbibliography[title={References}]
+\end{document}

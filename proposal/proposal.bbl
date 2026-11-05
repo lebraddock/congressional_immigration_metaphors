@@ -64,6 +64,7 @@
       \verb{url}
       \verb https://data.stanford.edu/congress_text
       \endverb
+      \keyw{doi-fix:low-confidence,MetadataHunter: No DOI}
     \endentry
     \entry{khodak-etal-2018-la}{inproceedings}{}
       \name{author}{6}{}{%
@@ -143,7 +144,7 @@
       \verb 10.18653/v1/P18-1002
       \endverb
       \verb{file}
-      \verb /home/cam/Zotero/storage/QQVEMPRN/Khodak et al. - 2018 - A la carte embedding Cheap but effective induction of semantic feature vectors.pdf
+      \verb /home/cam/Dropbox/zot_storage/Khodak et al. - 2018 - A la carte embedding Cheap but effective induction of semantic feature vectors.pdf
       \endverb
       \verb{urlraw}
       \verb https://aclanthology.org/P18-1002/
@@ -196,9 +197,13 @@
       \field{title}{Metaphors We Live By}
       \field{year}{1980}
       \field{dateera}{ce}
-      \verb{file}
-      \verb /home/cam/Zotero/storage/IAFTNGVS/Lakoff and Johnson - 1980 - Metaphors we live by.pdf
+      \verb{doi}
+      \verb 10.7208/chicago/9780226470993.001.0001
       \endverb
+      \verb{file}
+      \verb /home/cam/Dropbox/zot_storage/Lakoff and Johnson - 1980 - Metaphors we live by.pdf
+      \endverb
+      \keyw{MetadataHunter: No DOI}
     \endentry
     \entry{landau2014like}{article}{}
       \name{author}{2}{}{%
@@ -228,6 +233,7 @@
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
+      \field{abstract}{Abstract A metaphoric framing is a message comparing an abstract concept (e.g., the economy) to a dissimilar concept that is more concrete and easier to comprehend (e.g., a vehicle). Metaphoric framings are commonly used in public discourse (e.g., magazine editorials, political campaign advertisements) to communicate about controversial sociopolitical issues. These messages are not mere figures of speech. Mounting evidence shows that even brief exposure to a metaphoric framing can prompt observers to transfer their knowledge of the metaphor's concrete concept to interpret analogous features of the target issue, even though the two concepts are superficially quite different. This article reviews this evidence, demonstrating that the metaphors pervading everyday communication uniquely shape how people think and feel about a host of important issues. The authors draw on theories of motivated social cognition to chart avenues for future research on the situational factors that moderate metaphor's impact on attitudes.}
       \field{journaltitle}{Social and Personality Psychology Compass}
       \field{number}{8}
       \field{shortjournal}{Soc. Personal. Psychol. Compass}
@@ -237,8 +243,11 @@
       \field{dateera}{ce}
       \field{pages}{463\bibrangedash 473}
       \range{pages}{11}
+      \verb{doi}
+      \verb 10.1111/spc3.12125
+      \endverb
       \verb{file}
-      \verb /home/cam/Zotero/storage/DURY6ZPK/Landau and Keefer - 2014 - This is like that Metaphors in public discourse shape attitudes.pdf
+      \verb /home/cam/Dropbox/zot_storage/Landau and Keefer - 2014 - This is like that Metaphors in public discourse shape attitudes.pdf
       \endverb
     \endentry
     \entry{taylor2021metaphors}{article}{}
@@ -264,6 +273,7 @@
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
+      \field{abstract}{This paper aims to cast light on contemporary migration rhetoric by integrating historical discourse analysis. I focus on continuity and change in conventionalised metaphorical framings of emigration and immigration in the UK-based Times newspaper from 1800 to 2018. The findings show that some metaphors persist throughout the 200-year time period ( liquid , object ), some are more recent in conventionalised form ( animals , invader , weight ) while others dropped out of conventionalised use before returning ( commodity , guest ). Furthermore, we see that the spread of metaphor use goes beyond correlation with migrant naming choices with both emigrants and immigrants occupying similar metaphorical frames historically. However, the analysis also shows that continuity in metaphor use cannot be assumed to correspond to stasis in framing and evaluation as the liquid metaphor is shown to have been more favourable in the past. A dominant frame throughout the period is migrants as an economic resource and the evaluation is determined by the speaker’s perception of control of this resource.}
       \field{journaltitle}{Discourse \& Society}
       \field{number}{4}
       \field{shortjournal}{Discourse Soc.}
@@ -273,8 +283,11 @@
       \field{dateera}{ce}
       \field{pages}{463\bibrangedash 481}
       \range{pages}{19}
+      \verb{doi}
+      \verb 10.1177/0957926521992156
+      \endverb
       \verb{file}
-      \verb /home/cam/Zotero/storage/ASQUT6PV/Taylor - 2021 - Metaphors of migration over time.pdf
+      \verb /home/cam/Dropbox/zot_storage/Taylor - 2021 - Metaphors of migration over time.pdf
       \endverb
     \endentry
     \entry{thibodeau2011metaphors}{article}{}
@@ -313,9 +326,13 @@
       \field{dateera}{ce}
       \field{pages}{e16782}
       \range{pages}{-1}
-      \verb{file}
-      \verb /home/cam/Zotero/storage/GBWM3796/Thibodeau and Boroditsky - 2011 - Metaphors we think with The role of metaphor in reasoning.pdf
+      \verb{doi}
+      \verb 10.1371/journal.pone.0016782
       \endverb
+      \verb{file}
+      \verb /home/cam/Dropbox/zot_storage/Thibodeau and Boroditsky - 2011 - Metaphors we think with The role of metaphor in reasoning.pdf
+      \endverb
+      \keyw{MetadataHunter: No DOI}
     \endentry
     \entry{utsumi2011computational}{article}{}
       \name{author}{1}{}{%
@@ -349,9 +366,13 @@
       \field{dateera}{ce}
       \field{pages}{251\bibrangedash 296}
       \range{pages}{46}
-      \verb{file}
-      \verb /home/cam/Zotero/storage/JP7U82S7/Utsumi - 2011 - Computational exploration of metaphor comprehension processes using a semantic space model.pdf
+      \verb{doi}
+      \verb 10.1111/j.1551-6709.2010.01144.x
       \endverb
+      \verb{file}
+      \verb /home/cam/Dropbox/zot_storage/Utsumi - 2011 - Computational exploration of metaphor comprehension processes using a semantic space model.pdf
+      \endverb
+      \keyw{MetadataHunter: No DOI}
     \endentry
   \enddatalist
 \endrefsection
