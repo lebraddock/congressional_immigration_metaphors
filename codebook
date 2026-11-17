@@ -1,0 +1,40 @@
+Codebook:
+The goal is to label conceptual metaphors of migration. Conceptual metaphors are more than just a literary device, but describe one concept or topic in terms of another. These metaphors provide insight into how we think about and frame different concepts. Your goal is to detect the use of specific metaphors in sentences about migration and immigration.
+
+Metaphors:
+
+Migrants are liquid/water
+- Describes migrants as behaving like water or liquid.
+- Often uses terms such as 'flooding' or 'pouring.'
+- May describe a positive-leaning view of migration, such as a 'flow' of migrants, or migration 'drying up.'
+
+Migrants are a commodity
+- Describes migrants less as individuals, and more in terms of an economic resource.
+- May describe a 'demand' or 'supply' for migrants.
+
+Migrants are objects
+- Describes migrants in term of the movement of objects, using words such as 'carry' or 'batch.'
+- Has less of an economic emphasis then the metaphor 'migrants are a commodity'.
+
+Migrants are animals
+- Describes migrants as animals, vermin, or a parasite.
+- Migrants may be described as behaving like animals, such as forming a 'herd' or 'scurrying.'
+- Animal group descriptions are common, often descriming migrants as 'swarming' or 'flocking.'
+
+Migrants are enemies
+- This metaphor frames migrants as a threat or enemy.
+- Migrants may described as 'invaders' or part of an 'invasion.'
+
+Migrants are guests
+- Describes migrants as a guest, possibly implying a moral superiority.
+- Migrants may be described as 'invited' or 'welcome,' or described using temporality.
+- The country might be described as a 'host,' migrants may be seen as 'overstaying.'
+
+Migrants are weight
+- Describes migrants as a 'strain' or a 'burden.'
+- Migrants are seen as a trial the state carries.
+
+No Metaphor
+- Metaphor not used.
+- Often has very literal language talking about migrants.
+

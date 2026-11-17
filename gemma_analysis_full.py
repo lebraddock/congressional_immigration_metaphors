@@ -7,6 +7,7 @@ os.chdir("/home/cam/Documents/grad_school/2026_fall/950_COMP_SOC/congressional_i
 
 model = SentenceTransformer("google/embeddinggemma-300m")
 
+# keywords = ["crime", "criminal", "felon", "felony", "illegal", "unlawful", "lawbreak"] #"drug", "drugs", Not using these keywords right now
 keywords = ["immigrant", "immigration", "migrant", "migration" , "illegal alien", "undocumented"]
 
 # Encode documents
@@ -66,10 +67,5 @@ def get_embedding_vectors(text_num):
 
     df.to_csv("embedded_data/speeches_" + str(text_num) + "_embedded.csv", index = False)
 
-for i in range(111,112):
+for i in range(90,112):
     get_embedding_vectors(i)
-
-
-
-
-

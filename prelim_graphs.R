@@ -48,6 +48,11 @@ df$commodity_met <- ifelse(df$met_flag == 5, 1, 0)
 df$guest_met <- ifelse(df$met_flag == 6, 1, 0)
 df$weight_met <- ifelse(df$met_flag == 7, 1, 0)
 
+df$margin <- apply(df[cols], 1, function(x) {
+  (sort(x, decreasing = TRUE)[1])/(sort(x, decreasing = TRUE)[2])
+})
+
+
 graph1 <- summed <- df |> group_by(Year = year(date)) |> summarize(Metaphor = sum(enemy_met))
 ggplot(summed, aes(x=Year, y=Metaphor)) + 
 geom_point() + theme_minimal(base_family = "Times New Roman") +
