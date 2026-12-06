@@ -1,0 +1,22 @@
+\begin{table}[H]
+\centering
+\caption{\label{tab:conf_mat}Confusion Matrix}
+\centering
+\fontsize{10}{12}\selectfont
+\begin{tabular}[t]{lrrrrrrr}
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{7}{c}{LLM} \\
+\cmidrule(l{3pt}r{3pt}){2-8}
+Hand Labels & Animal & Enemy & Guest & None & Obj/Comm & Water & Weight\\
+\midrule
+Animal & 21 & 3 & 0 & 3 & 1 & 0 & 0\\
+Enemy & 1 & 15 & 0 & 12 & 1 & 1 & 0\\
+Guest & 0 & 0 & 9 & 11 & 1 & 0 & 0\\
+None & 3 & 1 & 1 & 238 & 22 & 6 & 0\\
+Obj/Comm & 0 & 1 & 0 & 23 & 9 & 0 & 1\\
+\addlinespace
+Water & 3 & 0 & 0 & 3 & 1 & 23 & 0\\
+Weight & 0 & 0 & 0 & 8 & 1 & 0 & 17\\
+\bottomrule
+\end{tabular}
+\end{table}

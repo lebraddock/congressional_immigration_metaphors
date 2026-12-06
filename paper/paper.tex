@@ -1,0 +1,277 @@
+\documentclass[12pt]{article}
+
+\usepackage[american]{babel}
+\usepackage{csquotes} % American quote punctuation in the references
+\usepackage[style=asa]{biblatex}
+
+% 1 in margins
+\usepackage[margin=1in,headheight=15pt]{geometry}
+
+% double spaced, left justified, indent paragraph
+\usepackage{setspace}
+\doublespacing
+\raggedright
+\usepackage{indentfirst}
+\setlength{\parindent}{36pt}
+
+% running header: "Braddock 3" in the top right of every page
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{Braddock \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{Braddock \thepage}}
+
+\usepackage{graphicx} % insert graphics
+\usepackage{booktabs} % better looking tables
+\usepackage{tabularx} % fix table widths
+\usepackage{dcolumn} % align numbers on column decimal point
+\usepackage{array}
+\usepackage{float}
+\usepackage{changepage}
+\interfootnotelinepenalty=10000
+
+\makeatletter
+\let\expandableinput\@@input  % see note below
+\makeatother
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\normalsize\uppercase}{}{0pt}{}
+\titleformat{\subsection}
+  {\normalfont\normalsize\itshape}{}{0pt}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\itshape}{}{0pt}{\hspace{0.5in}}
+
+\addbibresource{/home/cam/Documents/grad_school/2026_fall/950_COMP_SOC/congressional_immigration_metaphors/metaphors.bib}  % path to your exported .bib
+
+\graphicspath{{home/cam/Documents/grad_school/2026_fall/950_COMP_SOC/congressional_immigration_metaphors/graphics/}}
+
+\begin{document}
+
+% \begin{titlepage}
+%   \centering
+%   \vspace*{2in}
+%   {\Large\textbf{A Flood of Changes: Tracking Conceptual Metaphors in 
+%   Congressional Discourse.}\par}
+%   \vspace{.25in}
+%   {\large Cameron Braddock\par}
+%   {\large SOCI 950 \par} 
+%   {\large Dr. Thomas Davidson\par}
+%    % add your course name here if needed
+%   {\large Word Count: XXXX\par}
+% \end{titlepage}
+
+% \newpage
+
+
+% \begin{abstract}
+
+% Abstract Here
+
+% \end{abstract}
+\begin{center}
+\textbf{Metaphors we change by: tracking the use of conceptual metaphors in congressional discourse}
+\end{center}
+
+\section{Introduction}
+Metaphors are more than just figures of speech, but shape and define human thought processes \parencite{Lakoff1980-LAKMWL}. For example, the phrase "argument is war" reflects the way that we think about and engage in arguments --- arguments have winners, losers, attacks, and defenses. Metaphors function as conceptual maps, helping to make associations between familiar and unfamiliar topics. Conceptual metaphors are especially common in political discourse, where politicians and political commentators might use metaphors to describe a \textit{flood of immigrants} or a \textit{war on drugs.} Describing drug use as war, for example, underscores solutions that \textit{combat} drug use rather than \textit{cure} it \parencite{landau2014like}. Not only can metaphors describe how we think about different social processes, but they can also affect our own beliefs and practices. In one experiment, priming participants with different metaphors used to describe crime (crime is a beast/crime is a virus) changed their proposed solutions (enforcement/reform) \parencite{thibodeau2011metaphors}. Not only can conceptual metaphors represent thought process, but they affect how we think about specific topics.
+
+Particular attention has been paid to metaphors of migration. In political speech, metaphors of migration are used to describe migration or migrants in terms of \textit{floods}, \textit{animals}, or \textit{resources}. In an analysis of political speech leading up to the 2005 British election campaign, it was found that members of the conservative party would discuss immigration using a metaphor describing Britain as a container \parencite{charteris-blackBritainContainerImmigration2006}. Politicians described the country as being "full" or approaching a "bursting point." As such, immigration was framed as a pressure on the country and politicians argued for policy that would reinforce the borders and walls of this container. One of the most commonly identified metaphors of migration is that of "migrants are a flood/water" \parencite{stromFloodsWavesSurges2017,taylor2021metaphors,charteris-blackBritainContainerImmigration2006}. Migrants are described as coming in "floods" or "surges," not only framing migration as an overwhelming force, but also emphasizing migration as a disaster \parencite{stromFloodsWavesSurges2017}. These metaphors dehumanize migrants while creating a strong cognitive association between migration and disaster or harm.
+
+This paper explores the use of conceptual metaphors of migration in official political discourse --- the congressional record of the United States. While many previous studies of migration metaphors analyze news discourse \parencite{taylor2021metaphors,charteris-blackBritainContainerImmigration2006}, this analysis will highlight the presence of these metaphors among policymakers. Understanding metaphor usage among policymakers illustrates not only how policymakers think about and frame migration, but also highlights the potential impact that conceptual metaphors of migration have on individuals.
+
+\section{Methods}
+
+\subsection{Metaphors}
+
+Six possible metaphors were identified for analysis, based on a study of migration metaphors in newspapers done by \textcite{taylor2021metaphors}. In her original analysis, she identified seven possible metaphors of migration, migrants are: water, enemies, objects, commodities, weights, guests, and animals. The metaphors migrants are objects and migrants are commodities are related, where the use of the commodity metaphor also implies the object metaphor. Due to their similarity and relation, these two metaphors were grouped together for the analysis so that each metaphor remains distinct. A codebook was made to describe the use of these metaphors based on her original classifications. The codebook, which includes the metaphors used as well as examples is included below.
+
+
+\begin{adjustwidth}{.25in}{.25in}
+  \begin{singlespace}
+    Codebook:
+    The goal is to label conceptual metaphors of migration. Conceptual metaphors are more than just a literary device, but describe one concept or topic in terms of another. These metaphors provide insight into how we think about and frame different concepts. Your goal is to detect the use of specific metaphors in sentences about migration and immigration.
+
+    Metaphors:
+    \begin{itemize}
+    \item Migrants are liquid/water
+      \begin{itemize}
+      \item Describes migrants as behaving like water or liquid.
+      \item Often uses terms such as 'flooding' or 'pouring.'
+      \item - May describe a positive-leaning view of migration, such as a 'flow' of migrants, or migration 'drying up.'
+      \end{itemize}
+
+    \item Migrants are objects/commodities
+      \begin{itemize}
+      \item Describes migrants less as individuals, and more in terms of an economic resource.
+      \item May describe a 'demand' or 'supply' for migrants.
+      \item Describes migrants in term of the movement of objects, using words such as 'carry' or 'batch.'
+      \item Has less of an economic emphasis then the metaphor 'migrants are a commodity'.
+      \item Includes any objectification not captured by another metaphor.
+      \end{itemize}
+
+    \item Migrants are animals
+      \begin{itemize}
+      \item Describes migrants as animals, vermin, or a parasite.
+      \item Migrants may be described as behaving like animals, such as forming a 'herd' or 'scurrying.'
+      \item Animal group descriptions are common, often descriming migrants as 'swarming' or 'flocking.'
+      \end{itemize}
+
+    \item Migrants are enemies
+      \begin{itemize}
+      \item This metaphor frames migrants as a threat or enemy.
+      \item Migrants may described as 'invaders' or part of an 'invasion.'
+      \end{itemize}
+
+    \item Migrants are guests
+      \begin{itemize}
+      \item Describes migrants as a guest, possibly implying a moral superiority.
+      \item Migrants may be described as 'invited' or 'welcome,' or described using temporality.
+      \item The country might be described as a 'host,' migrants may be seen as 'overstaying.'
+      \end{itemize}
+
+    \item Migrants are weight
+      \begin{itemize}
+      \item Describes migrants as a 'strain' or a 'burden.'
+      \item Migrants are seen as a trial the state carries.
+      \end{itemize}
+
+    \item No Metaphor
+      \begin{itemize}
+      \item Metaphor not used.
+      \item Often has very literal language talking about migrants.
+      \end{itemize}
+    \end{itemize}
+  \end{singlespace}
+\end{adjustwidth}
+
+\subsection{Data}
+
+The data used was a collection of the Congressional Record put together by \textcite{zotero-item-208}. Data from the 90th (1967 - 1969) to the 111th congress (2009 - 2011) were analyzed. This time frame will allow for the identification long term trends in metaphor usage while still allowing for similarities in party belief and language. 
+
+The original dataset included speeches from the congressional record. To make the data more suitable for a metaphor analysis, the paragraphs from the original dataset were first tokenized into sentences using the pySBD tokenizer in python \parencite{sadvilkar-neumann-2020-pysbd}. pySBD is a rule based sentence tokenizer, and performs better than other common tools such as the unsupervised algorithm based \textit{PunktSentenceTokenizer} at identifying sentence boundaries in cases with brackets, acronyms and abbreviations. Given the amount of acronyms abbreviations in the congressional record, pySBD was selected based on its performance in these edge cases.
+
+The congressional record dataset has a number of punctuation and sentence errors, likely due to the speed at which the spoken discourse is transcribed. As a result, erroneous punctuation could lead to errors in tokenization. For example, a quotation mark (") could trick the tokenizer into searching for an end quotation mark before defining a sentence boundary, leading to infinitely long sentences (one sentence as long as 70,000 characters was observed). To accommodate for this, all quotations, parenthesis, and brackets were dropped from the dataset. A keyword search was used to identify sentences about migration and immigration to be included in the analysis. The keywords used were as follows: immigrant, immigration, migrant, migration, illegal alien, and undocumented. 113,656 total sentences were flagged as being about immigration. 56,828 total sentences were used for Analysis, selected at random.
+
+\subsection{Metaphor Identification}
+
+There has been little computational analysis of conceptual metaphors done in the prior literature, as existing studies of conceptual metaphors use primarily human annotation. \textcite{taylor2021metaphors}'s study of metaphors of migration over time in news articles does include a systematic analysis using a keyword search. Based on previously identified metaphors, she looked for instances where two keywords were used together, such as the word ``flood'' and ``migrant.'' Then, each flagged case was analyzed by a human coder to determine if a metaphor was used (``a flood of migrants'') or not (``the flood affected migrant communities''). Other research into metaphor identification explores how metaphor embeddings might be represented using word embedding models \parencite{utsumi2011computational}, but this approach is not practical for labeling metaphors in text.
+
+Based on the lack of established methods for metaphor identification, a number of possible metaphor identification methods were explored and ultimately two primary methods of metaphor identification were compared: a LASSO model with an active learning approach and Large Language Model (LLM) labeling. In order to create a dataset of ground-truth data, an unsupervised learning method was used to identify possible metaphor uses that can be used in a selective train and test dataset. The rate of usage of conceptual metaphors in the Congressional Record is low, so using these methods will allow for an easier selection of valid train and test data. By using an unsupervised learning method to obtain a \textit{rough} estimate of metaphor usage, I will be better able to train a model to precisely identify metaphor usage.
+
+To obtain a rough estimate for possible metaphor uses, each sentence was encoded using Google's EmbeddingGemma 300m paramteter model \parencite{embedding_gemma_2025} and then compared to a metaphor encoding (Ex: migrants are water, migrants are animals, etc) based on cosine similarity. A piece of text was flagged as using a specific metaphor if the cosine similarity of that metaphor is 10\% greater than the max cosine similarity of all other metaphors. For example, if the text "migrants poured into the country" has a cosine similarity of .65 with the metaphor "migrants are water" and the next highest metaphor cosine similarity is .55, then the sentence would be flagged as belonging to the metaphor "migrants are water."
+
+While this method was able to identify possible metaphor use cases, a reading of flagged metaphors highlight its inaccuracy. For example, the following sentences were flagged as the metaphor "migrants are water." 
+
+\begin{center}
+    \begin{minipage}{0.8\textwidth}
+        \textit{1: The migration of salmon and steelhead trout to the headwaters of the Salmon River reaches into the proposed recreation area.}
+
+        \textit{2: Waterfowl are abundant during their migrations.}
+    \end{minipage}
+\end{center}
+
+The text is clearly part of a discussion on animal migration patterns, but mentions of water confused the simple embedding model. As a result, a LASSO model and an LLM classifier were evaluated for metaphor identification.
+
+Because metaphor use was somewhat sparse (8.27\% in the final dataset), an active learning approach was used to train the supervised learning model \parencite{millerActiveLearningApproaches2020}. In supervised classification tasks, sparseness in the data typically means that more training data is required to create an accurate and effective model. Active learning reduces the amount of training data required by selecting the most useful observations for the train/test set. First, a small number of observations are selected and used to train the model. Additional training data is then selected based on observations with the highest uncertainty. For example, in a binary classification, observations with a classified probability closest to .5 would be selected to create additional training data.
+
+To create the training data used for the active learning and LASSO model, 20 metaphors were manually identified among each of the six metaphor categories. 120 additional sentences were included in the initial training dataset based on the metaphor cosign similarities identified earlier. A ``metaphor likelihood value'' was created using the fraction of the largest cosign similarity over the second largest cosign similarity, representing the likelihood of a single unique metaphor being identified. For example, an observation with the largest cosine similarity being .75, and the second-largest being .5 would have a value of 1.5. 60 sentences were then selected from the bottom 50\% of the data based on this value, while 60 sentences were selected from the top 50\% of the data in order to get a range of likely metaphors. The data was then hand labeled to identify each metaphor used, based on the codebook provided above.
+
+The LASSO model was trained on the embedding vectors using EmbeddingGemma-300m truncated to 256 dimensions, with a training penalty of .005. A train-test split of 5/6 was used to evaluate the model accuracy. After each evaluation of the test accuracy, 100 additional sentences were selected based on which sentences had the lowest metaphor identification confidence. This was done to ensure that training data used could be the data the model was the most ``unsure'' about. This process was repeated twice and accuracies were compared. The original dataset had a test accuracy of .675. After each round of training, the test accuracy was .649 and .635 respectively. Considering the decrease in accuracy with each round of training data, the LASSO model with active learning was not used for analysis.
+
+The LASSO model was compared with an LLM for labeling text. The LLM used was LLAMA 3.1 8B parameters, as it provided a reasonable balance between model effectiveness and model practicality. The LLM prompt was created iteratively based on the codebook. The final LLM prompt is included below:
+
+
+\begin{center}
+    \begin{minipage}{0.8\textwidth}
+         You will read a sentence and identify the use of a conceptual metaphor related to immigration. A conceptual metaphor will describe immigration, migration, or an immigrant as another concept. The metaphors used will be water, animal, object commodity, enemy, weight, and guest. For example, the metaphor `migrants are water' might be seen in description of `immigrants flooding the country.' The `animals' metaphor might use verbs such as `flocked' or `infest', as well as describing migrant `hordes.' Referring to something as `illegal' or `alien' is not sufficient for the metaphor `migrants are enemies'. Talking about the economic effect of migrants does not implicate a metaphor. Text with both positive and negative connotations may use these metaphors. Please respond with a string representing the conceptual metaphor used. The coding scheme is as follows: 
+
+          water - Migrants are water
+
+          animal - Migrants are animals
+
+          enemy - Migrants are enemies
+
+          obj\_com - Migrants are objects/commodities
+
+          guest - Migrants are guests
+
+          weight - Migrants are weights
+
+          none - No metaphor
+    \end{minipage}
+\end{center}
+
+The prompt provides a few short examples of possible and common metaphors used while also correcting for a model tendency to describe any use of the term `illegal' or `alien' as the metaphor `migrants are enemies.' The model was evaluated on the same training data as the LASSO model (N=440), and produced an accuracy of .75. A confusion matrix is included in table 1.
+
+\input{../graphics/conf_mat.tex}
+
+Overall, the LLM performed fairly well in identifying conceptual metaphors. However, the model struggled the most with the metaphor `migrants are objects/commodities.' The model had a tendency to classify any mentions of the economic effect of migrants as this metaphor even when there was no element of objectification or metaphorical language. The prompt was adjusted to attempt to correct this misclassification with the instructions, ``Talking about the economic effect of migrants does not implicate a metaphor,'' which improved model classification accuracy. While the model accuracy shows promise in computational metaphor identification, additional efforts are needed to improve overall model accuracy (see \textit{future directions}).
+
+\section{Results}
+
+Table 2 includes summary statistics for the LLM analysis. Within the congressional record, Democrats tend to speak more, with 55\% of the sentences belonging to Democrat politicians while 45\% of sentences belong to Republicans. Around 92\% of mentions of immigration within the congressional record contained no metaphor use. Of the metaphors used, three were the most common --- migrants are enemies, migrants are objects/commodities, and migrants are water. The other metaphors, migrants are animals, migrants are guests, and migrants are weights, accounted for just 1.51\% of sentences in the data.
+
+\input{../graphics/summarystats.tex}
+
+Table 3 includes summary statistics for metaphor use by party. Among Democrats and Republicans, many metaphors appear to be used at similar rates, namely animals, guests, water, and weights. However, republicans describe migrants as objects or commodities 42\% more often (882 vs 621). The greatest difference in metaphor use is for the metaphor  ``migrants are enemies,'' where Republicans use this metaphor nearly twice as often (621 vs 327). The change in metaphor use over time for these two metaphors is explored further using a logistic regression below. 
+
+\input{../graphics/byparty.tex}
+
+Figure 1 visualizes how metaphor use has changed over time, as well as how what proportion of sentences include the use of a metaphor. Since the 1970's, the number of sentences referencing immigration appears to have increased over time. There are spikes in the mid 80s and mid 90s, which corresponds to the creation of the Immigration Reform and Control Act (1986) \parencite{donato1992stemming} as well as the Illegal Immigration Reform and Immigrant Responsibility Act (1996) \parencite{fragomen1997illegal}. The spike in the mid-2000s corresponds to the attempted passing of the Sensenbrenner bill, which resulted in significant discussion of immigration policy are widespread protest of the bill \parencite{rimLatinoAsianAmerican2009}. The proportion of sentences containing a metaphor remains more constant over time, but does include peaks during the same years as discussion of immigration law. It appears that metaphors of immigration may become more common during years of discussion over immigration law.
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Mentions of immigration over time}
+  \includegraphics[width=1\textwidth]{../graphics/time_sum}
+  \label{fig:example}
+\end{figure}
+
+In order to compare how metaphor use has shifted among political parties over time, a logistic regression was performed to predict the likelihood of the three most common metaphors: ``migrants are water,'' ``migrants are objects/commodities,'' and ``migrants are enemies.'' Year was interacted with the political party in order to observe different changes in metaphor use among the different political parties, with independents being exluded due to low counts ($N_{independent} = 115$). Because the metaphor sentences were originally sourced from congressional speeches, standard errors are clustered on the speech to meet regression assumptions. Exponentiated coefficients and standard errors are included in a table found in appendix A. Figure 2 illustrates predicted probabilities for the use of the metaphor ``migrants are water'' over time. Since 1967, usage of the metaphor ``migrants are water'' has decreased over time gradually among democrats by an average of .039 percentage points per year ($p < .001$), while for republicans there is no statistically significant change ($dy/dx = -.00014, p = .131$). The interaction effect of party and year is significant ($OR = 1.013, p = .008$).
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Use of metaphor ``migrants are ...'': Predictions from logit regression}
+  \includegraphics[width=.95\textwidth]{../graphics/time_use}
+  \label{fig:example}
+\end{figure}
+
+The metaphor, ``migrants are enemies'' shows greater change in metaphor use over time (see figure 2). Among Democrats, there is no significant change in metaphor usage since 1967 ($dy/dx \approx 0, p = .956$). However, among Republicans, the average likelihood of usage of this metaphor has increased by around .055 percentage points each year($p < .001$). Over the course of four decades, this has a significant effect. Republicans have a predicted probability of using the metaphor ``migrants are enemies'' of 1.28\% in 1967 compared to 3.16\% in 2007. The republicans odds ratio was 1.023 times as large as the democrat one ($p < .001$). 
+
+Usage of the metaphor ``migrants are objects/commodities'' similarly has a significant interaction between party and year ($OR = 1.017, p < .001$). Democrat use of this metaphor has decreased on average at a rate of .022 percentage points per year ($p = .002$). In contrast, use of this metaphor has increased among republicans at a rate of .020 percentage points per year, although this relationship is not statistically significant ($p = .077$).
+
+\section{Discussion}
+
+The findings highlight not only the prevalence of different conceptual metaphors of migration, but also how the usage of these metaphors have changed over time. The metaphors ``migrants are objects/commodities,'' ``migrants are enemies,'' and ``migrants are water'' appear to be the most commonly used metaphors of migration within the congressional record. The change in usage of these metaphors have shifted significantly over time. This change is most dramatic for the metaphor ``migrants are enemies.'' There is no change in usage of this metaphor among Democrats, but among Republicans, the likelihood of this metaphor being used has increased by 2.5 times from 1967 to 2007. These significant changes highlight how metaphor use in the congressional record is rooted in policy changes. As immigration policy has become stricter and a more prominent part of political discourse, it appears that the use of negative metaphors of migration has increased \parencite{rimLatinoAsianAmerican2009}.
+
+The methodologies tested here highlight the ability of large language models to accurately identify metaphor use. While previous studies on conceptual metaphors have required human annotators, the usage of LLMs in identifying metaphors open the door for further research in tracking large-scale and long-term trends in metaphor use. Metaphors can be identified in much larger datasets, and LLMs can be effective at identifying metaphors even when metaphor use is sparse. Further research can compare other strategies for identifying conceptual metaphors, as well as explore inductive approaches to metaphor identification.
+
+\subsection{Future Directions}
+
+These results implicate promising and interesting future directions for research. Conceptual metaphors appear to have long-term systematic changes in their usage, but the implications of their usage in political discourse remains unknown. Given prior research on the effects of conceptual metaphors in policy beliefs and decision-making \parencite{thibodeau2011metaphors}, the downstream effects of metaphor usage needs to be explored. Future research could explore how a member of congress's metaphor usage could be used to predict policy decisions (through congressional voting behavior) or likelihood of being elected (through an analysis of campaign speeches). These findings would highlight not only the prevalence of conceptual metaphors of migration but also the impact these metaphors have in policy decisions and voting behavior.
+
+This paper takes a deductive analysis of metaphor use by using LLMs to classify text based on pre-identified metaphors. Future research could use an inductive approach to identify metaphors as they appear in discourse. It is possible that a clustering algorithm applied to text embeddings may be able to identify previously unknown metaphors, leading to new understanings of how conceptual metaphors are used in political discourse. Conceptual metaphors are based in figures of speech, so traditional bag of word approaches such as topic modeling would likely prove ineffective at inductive metaphor identification. Text embeddings using LLMs may open the door to new processes for metaphor identification.
+
+While the methods discussed in this paper do highlight the potential for computational metaphor detection, the detection accuracies can be improved. Using a larger model with a larger context window would allow for a longer prompt or a few-shot learning approach, increasing accuracy and producing more reliable results. Additionally, a design-based supervised learning approach would lead to more reliable findings \parencite{egamiUsingImperfectSurrogates2024a}. This approach combines model predictions with hand labeled ground-truth data to obtain reliable confidence intervals. This approach requires randomly selected ground-truth data, so it was not possible given the active learning selected ground-truth data in this project.
+
+Despite these limitations, this project highlights future directions for identifying conceptual metaphors. Given the importace of conceptual metaphors in public and political discourse \parencite{Lakoff1980-LAKMWL,thibodeau2011metaphors}, conceptual metaphors remain an under-studied and overlooked part of computational social science. Further research into conceptual metaphor identification will provide valuable insights into how political discourse shapes our thoughts, attitudes, and actions. 
+
+
+\section{AI Usage}
+AI (claude) was used in a few ways. First, AI was used to optimize the pySBD algorithm and the LLM to run using parallel processing. Second, a GUI was generated to be used when manually classifying the training data. AI also helped undercover problems in the pySBD algorithm by analyzing the original source code and identifying characters that were causing problems in sentence tokenization. AI was used to debug LaTeX issues with this document. No AI was used in the writing of this document.
+
+
+\newpage
+\printbibliography[title={References}]
+
+\newpage
+\appendix
+
+\newpage
+\section{Appendix A:}
+
+\input{../graphics/reg_table.tex}
+
+
+\end{document}

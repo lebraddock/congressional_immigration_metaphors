@@ -1,0 +1,23 @@
+\begin{table}[htbp]\centering
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\caption{Logit regression predicting metaphor use (Migrants are ...)}
+\begin{tabular}{l*{3}{c}}
+\toprule
+                    &\multicolumn{1}{c}{Enemies}&\multicolumn{1}{c}{Water}&\multicolumn{1}{c}{Obj/Comm}\\
+\midrule
+Republican          &       1.232         &       0.954         &       1.153         \\
+                    &     (0.237)         &     (0.121)         &     (0.158)         \\
+\addlinespace
+Years since 1967    &       1.000         &       0.982\sym{***}&       0.989\sym{**} \\
+                    &   (0.00495)         &   (0.00311)         &   (0.00343)         \\
+\addlinespace
+Republican X Years since 1967&       1.023\sym{***}&       1.013\sym{**} &       1.017\sym{***}\\
+                    &   (0.00662)         &   (0.00479)         &   (0.00495)         \\
+\midrule
+Observations        &       56672         &       56672         &       56672         \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize Exponentiated coefficients; Standard errors in parentheses}\\
+\multicolumn{4}{l}{\footnotesize Odds ratios from logistic regressions}\\
+\multicolumn{4}{l}{\footnotesize \sym{*} \(p<0.05\), \sym{**} \(p<0.01\), \sym{***} \(p<0.001\)}\\
+\end{tabular}
+\end{table}

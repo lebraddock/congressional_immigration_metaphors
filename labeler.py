@@ -3,8 +3,8 @@
 Conceptual metaphor labeling tool.
 
 Reads labels.parquet (must contain a "sentence" column), shows a randomly
-chosen unlabeled sentence, and lets you flag which conceptual metaphor(s)
-it contains. The file is saved after every submitted label.
+chosen unlabeled sentence, and lets you pick which conceptual metaphor
+it contains. The label is stored as a string in the "hand_label" column. The file is saved after every submitted label.
 
 Usage:
     python label_metaphors.py                 # uses labels.parquet
@@ -22,22 +22,27 @@ from tkinter import messagebox, ttk
 
 import pandas as pd
 
-# Display label -> dataframe column name
-FLAGS = {
-    "migrants are water":      "migrants_are_water",
-    "migrants are animals":    "migrants_are_animals",
-    "migrants are enemies":    "migrants_are_enemies",
-    "migrants are objects":    "migrants_are_objects",
-    "migrants are a commodity": "migrants_are_a_commodity",
-    "migrants are guests":     "migrants_are_guests",
-    "migrants are a weight":   "migrants_are_a_weight",
-    "no metaphor":             "no_metaphor",
+# Display label -> value stored in the hand_label column
+LABELS = {
+    "migrants are water":                  "water",
+    "migrants are animals":                "animal",
+    "migrants are enemies":                "enemy",
+    "migrants are objects / a commodity":  "obj_com",
+    "migrants are guests":                 "guest",
+    "migrants are a weight":               "weight",
+    "no metaphor":                         "none",
 }
-NO_METAPHOR_LABEL = "no metaphor"
-FLAG_COLS = list(FLAGS.values())
+LABEL_COL = "hand_label"
 TEXT_COL = "sentence"
 EXPL_COL = "explanation"
 DEFAULT_PATH = "labels.csv"
+MAX_DISPLAY_CHARS = 500
+
+# Numpad keysyms for 1-7, with Num Lock on and off
+NUMPAD_KEYS = [
+    *[f"KP_{n}" for n in range(1, 8)],
+    "KP_End", "KP_Down", "KP_Next", "KP_Left", "KP_Begin", "KP_Right", "KP_Home",
+]
 
 
 # --------------------------------------------------------------------------
@@ -54,20 +59,13 @@ def load_data(path: str) -> pd.DataFrame:
 
     changed = False
 
-    # Flag columns: nullable integers so missing = <NA>, labeled = 0 or 1
-    for col in FLAG_COLS:
+    # Label and explanation columns: nullable strings, missing = <NA>
+    for col in (LABEL_COL, EXPL_COL):
         if col not in df.columns:
-            df[col] = pd.array([pd.NA] * len(df), dtype="Int8")
+            df[col] = pd.array([pd.NA] * len(df), dtype="string")
             changed = True
         else:
-            df[col] = df[col].astype("Int8")
-
-    # Explanation column: nullable string
-    if EXPL_COL not in df.columns:
-        df[EXPL_COL] = pd.array([pd.NA] * len(df), dtype="string")
-        changed = True
-    else:
-        df[EXPL_COL] = df[EXPL_COL].astype("string")
+            df[col] = df[col].astype("string")
 
     if changed:
         save_data(df, path)
@@ -82,8 +80,8 @@ def save_data(df: pd.DataFrame, path: str) -> None:
 
 
 def unlabeled_index(df: pd.DataFrame) -> list:
-    """A row is unlabeled if ANY of the 8 flag columns is missing."""
-    mask = df[FLAG_COLS].isna().any(axis=1)
+    """A row is unlabeled if its hand_label is missing."""
+    mask = df[LABEL_COL].isna()
     return df.index[mask].tolist()
 
 
@@ -117,17 +115,14 @@ class LabelerApp:
         self.sentence_box.pack(fill="x")
         self.sentence_box.configure(state="disabled")
 
-        # Flags
-        ttk.Label(main, text="Select all that apply:",
+        # Labels (one per sentence)
+        ttk.Label(main, text="Select one (numpad 1-7, Enter to submit):",
                   font=("TkDefaultFont", 11, "bold")
                   ).pack(anchor="w", pady=(12, 2))
-        self.vars = {}
-        for label in FLAGS:
-            var = tk.BooleanVar(value=False)
-            cb = ttk.Checkbutton(main, text=label, variable=var,
-                                 command=lambda l=label: self.on_toggle(l))
-            cb.pack(anchor="w")
-            self.vars[label] = var
+        self.label_var = tk.StringVar(value="")
+        for n, (display, value) in enumerate(LABELS.items(), start=1):
+            ttk.Radiobutton(main, text=f"{n}  {display}", value=value,
+                            variable=self.label_var).pack(anchor="w")
 
         # Explanation
         ttk.Label(main, text="Explanation (optional):",
@@ -143,18 +138,20 @@ class LabelerApp:
         ttk.Button(btns, text="Skip", command=self.skip).pack(side="left", padx=6)
         ttk.Button(btns, text="Quit", command=root.destroy).pack(side="right")
 
-        self.next_row()
+        # Keyboard shortcuts. Bound on the explanation box too so they win
+        # over its default typing behavior (Shift+Enter still adds a newline).
+        values = list(LABELS.values())
+        for widget in (root, self.expl_box):
+            for key in ("<Return>", "<KP_Enter>"):
+                widget.bind(key, lambda e: self.submit() or "break")
+            for i, keysym in enumerate(NUMPAD_KEYS):
+                value = values[i % len(values)]
+                widget.bind(f"<{keysym}>",
+                            lambda e, v=value: self.label_var.set(v) or "break")
+        self.expl_box.bind("<Shift-Return>",
+                           lambda e: self.expl_box.insert("insert", "\n") or "break")
 
-    # -- checkbox logic: "no metaphor" is mutually exclusive with the rest --
-    def on_toggle(self, label: str) -> None:
-        if not self.vars[label].get():
-            return
-        if label == NO_METAPHOR_LABEL:
-            for other, var in self.vars.items():
-                if other != NO_METAPHOR_LABEL:
-                    var.set(False)
-        else:
-            self.vars[NO_METAPHOR_LABEL].set(False)
+        self.next_row()
 
     # -- row selection --
     def next_row(self) -> None:
@@ -178,28 +175,28 @@ class LabelerApp:
 
         self.current_idx = random.choice(candidates)
         text = str(self.df.at[self.current_idx, TEXT_COL])
+        if len(text) > MAX_DISPLAY_CHARS:
+            text = text[:MAX_DISPLAY_CHARS] + "…"
 
         self.sentence_box.configure(state="normal")
         self.sentence_box.delete("1.0", "end")
         self.sentence_box.insert("1.0", text)
         self.sentence_box.configure(state="disabled")
 
-        for var in self.vars.values():
-            var.set(False)
+        self.label_var.set("")
         self.expl_box.delete("1.0", "end")
 
     # -- actions --
     def submit(self) -> None:
-        selected = [l for l, v in self.vars.items() if v.get()]
+        selected = self.label_var.get()
         if not selected:
             messagebox.showwarning(
                 "Nothing selected",
-                "Select at least one metaphor, or 'no metaphor'."
+                "Select a metaphor, or 'no metaphor'."
             )
             return
 
-        for label, col in FLAGS.items():
-            self.df.at[self.current_idx, col] = 1 if label in selected else 0
+        self.df.at[self.current_idx, LABEL_COL] = selected
 
         explanation = self.expl_box.get("1.0", "end").strip()
         self.df.at[self.current_idx, EXPL_COL] = explanation if explanation else pd.NA

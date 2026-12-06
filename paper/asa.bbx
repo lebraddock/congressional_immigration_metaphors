@@ -1,0 +1,520 @@
+\ProvidesFile{asa.bbx}[2026/12/03 v1.1 ASA (7th ed.) bibliography style for biblatex]
+
+% ASA Style Guide, 7th edition, reference list. Built on biblatex's
+% standard author-year style. The first part reimplements the old
+% "asr.bst" BibTeX style (American Sociological Review, Julian B.
+% Dierkes / Hugh W. Louch); the second part fixes the places where that
+% style differs from current ASA style:
+%
+%   Bobo, Lawrence, and Frederick C. Licari. 1989. "Title: Subtitle."
+%     Journal Name 53(3):285-308. doi:10.1086/269154.
+%   Bourdieu, Pierre. 1984. Book Title. Translated by R. Nice.
+%     Cambridge, MA: Harvard University Press.
+%   Author, A. 2001. "Chapter." Pp. 23-45 in Book, edited by B. Editor.
+%     City, ST: Publisher.
+%
+% Needs csquotes and an American English language setting (babel or
+% polyglossia) so that periods/commas go inside the quotation marks.
+
+\RequireBibliographyStyle{authoryear}
+
+\ExecuteBibliographyOptions{sorting=nyt,maxnames=3,minnames=3,mergedate=compact,uniquename=false,uniquelist=false}
+
+%% ------------------------------------------------------------------
+%% Bibliography strings
+%% ------------------------------------------------------------------
+\DefineBibliographyStrings{english}{%
+  byeditor      = {edited by},
+  phdthesis     = {Ph.D. thesis},
+  mathesis      = {Master's thesis},
+  techreport    = {Technical Report},
+}
+
+%% ------------------------------------------------------------------
+%% No parentheses around the year: "Smith, John. 1990. ..." not
+%% "Smith, John (1990). ..."
+%% ------------------------------------------------------------------
+\renewbibmacro*{issue+date}{%
+  \ifboolexpr{test {\iffieldundef{issue}}}
+    {}
+    {\printtext[parens]{\printfield{issue}}}%
+  \newunit}
+
+% Since the year is no longer parenthesised, separate it from the
+% author/editor name(s) with ". " instead of a bare space.
+\DeclareDelimFormat[bib,biblist]{nameyeardelim}{\adddot\space}
+\DeclareDelimFormat[bib,biblist]{nonameyeardelim}{\adddot\space}
+
+%% ------------------------------------------------------------------
+%% Titles: quoted for "analytic" items (articles, chapters, papers,
+%% reports, unpublished manuscripts, misc.); italic for "monographic"
+%% items (books, theses, proceedings volumes, edited volumes).
+%% Journal, series, and (book) title-as-container are always italic.
+%% ------------------------------------------------------------------
+\DeclareFieldFormat[article,incollection,inproceedings,inbook,report,unpublished,misc,online,booklet]{title}{\mkbibquote{#1}}
+\DeclareFieldFormat[book,collection,proceedings,manual,thesis,mvbook,mvcollection,periodical]{title}{\mkbibemph{#1}}
+\DeclareFieldFormat[article,incollection,inproceedings,inbook,report,unpublished,misc,online,booklet]{citetitle}{\mkbibquote{#1}}
+\DeclareFieldFormat{booktitle}{\mkbibemph{#1}}
+\DeclareFieldFormat{journaltitle}{\mkbibemph{#1}}
+\DeclareFieldFormat{maintitle}{\mkbibemph{#1}}
+\DeclareFieldFormat{series}{\mkbibemph{#1}}
+
+% "In " rather than "In: " (word.in in the .bst has no colon)
+\renewcommand*{\intitlepunct}{\space}
+
+\renewbibmacro*{note+pages}{%
+  \ifentrytype{article}
+    {\printfield{note}}
+    {\printfield{note}%
+     \setunit{\bibpagespunct}%
+     \printfield{pages}}%
+  \newunit}
+
+%% ------------------------------------------------------------------
+%% "volume N of Series" / "number N in Series" (format.bvolume /
+%% format.number.series)
+%% ------------------------------------------------------------------
+\newbibmacro*{asa:bvolseries}{%
+  \iffieldundef{volume}
+    {\iffieldundef{number}
+       {\printfield{series}}
+       {\bibstring{number}%
+        \setunit*{\nobreakspace}%
+        \printfield{number}%
+        \iffieldundef{series}
+          {}
+          {\setunit{\space\bibstring{in}\space}%
+           \printfield{series}}}}
+    {\bibstring{volume}%
+     \setunit*{\nobreakspace}%
+     \printfield{volume}%
+     \iffieldundef{series}
+       {}
+       {\setunit{\space\bibstring{ofseries}\space}%
+        \printfield{series}}}%
+  \newunit}
+
+%% ------------------------------------------------------------------
+%% Book / inbook / collection: edition goes *after* the publisher and
+%% location, not before (format.edition is the last thing printed).
+%% ------------------------------------------------------------------
+\DeclareBibliographyDriver{book}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author/editor+others/translator+others}%
+  \setunit{\printdelim{nametitledelim}}\newblock
+  \usebibmacro{maintitle+title}%
+  \newunit\newblock
+  \usebibmacro{byauthor}%
+  \newunit\newblock
+  \usebibmacro{byeditor+others}%
+  \newunit\newblock
+  \iffieldundef{maintitle}
+    {\usebibmacro{asa:bvolseries}}
+    {}%
+  \newunit\newblock
+  \printfield{note}%
+  \newunit\newblock
+  \usebibmacro{publisher+location+date}%
+  \newunit\newblock
+  \printfield{edition}%
+  \newunit\newblock
+  \iftoggle{bbx:isbn}{\printfield{isbn}}{}%
+  \newunit\newblock
+  \usebibmacro{doi+eprint+url}%
+  \newunit\newblock
+  \usebibmacro{addendum+pubstate}%
+  \setunit{\bibpagerefpunct}\newblock
+  \usebibmacro{pageref}%
+  \newunit\newblock
+  \usebibmacro{finentry}}
+
+\DeclareBibliographyDriver{inbook}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author/translator+others}%
+  \setunit{\printdelim{nametitledelim}}\newblock
+  \usebibmacro{title}%
+  \newunit\newblock
+  \usebibmacro{byauthor}%
+  \newunit\newblock
+  \usebibmacro{in:}%
+  \usebibmacro{maintitle+booktitle}%
+  \setunit{\addcomma\space}%
+  \usebibmacro{byeditor+others}%
+  \newunit
+  \iffieldundef{maintitle}
+    {\usebibmacro{asa:bvolseries}}
+    {}%
+  \newunit\newblock
+  \usebibmacro{chapter+pages}%
+  \newunit\newblock
+  \printfield{note}%
+  \newunit\newblock
+  \usebibmacro{publisher+location+date}%
+  \newunit\newblock
+  \printfield{edition}%
+  \newunit\newblock
+  \iftoggle{bbx:isbn}{\printfield{isbn}}{}%
+  \newunit\newblock
+  \usebibmacro{doi+eprint+url}%
+  \newunit\newblock
+  \usebibmacro{addendum+pubstate}%
+  \setunit{\bibpagerefpunct}\newblock
+  \usebibmacro{pageref}%
+  \newunit\newblock
+  \usebibmacro{finentry}}
+
+%% ------------------------------------------------------------------
+%% Chapters / conference papers: "In Booktitle, edited by X and Y,
+%% pp. N-M. Address: Publisher."
+%% ------------------------------------------------------------------
+\DeclareBibliographyDriver{incollection}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author/translator+others}%
+  \setunit{\printdelim{nametitledelim}}\newblock
+  \usebibmacro{title}%
+  \newunit\newblock
+  \usebibmacro{byauthor}%
+  \newunit\newblock
+  \usebibmacro{in:}%
+  \usebibmacro{maintitle+booktitle}%
+  \setunit{\addcomma\space}%
+  \usebibmacro{byeditor+others}%
+  \newunit
+  \iffieldundef{maintitle}
+    {\usebibmacro{asa:bvolseries}}
+    {}%
+  \newunit\newblock
+  \usebibmacro{chapter+pages}%
+  \newunit\newblock
+  \printfield{note}%
+  \newunit\newblock
+  \usebibmacro{publisher+location+date}%
+  \newunit\newblock
+  \printfield{edition}%
+  \newunit\newblock
+  \iftoggle{bbx:isbn}{\printfield{isbn}}{}%
+  \newunit\newblock
+  \usebibmacro{doi+eprint+url}%
+  \newunit\newblock
+  \usebibmacro{addendum+pubstate}%
+  \setunit{\bibpagerefpunct}\newblock
+  \usebibmacro{pageref}%
+  \newunit\newblock
+  \usebibmacro{finentry}}
+
+\DeclareBibliographyDriver{inproceedings}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author/translator+others}%
+  \setunit{\printdelim{nametitledelim}}\newblock
+  \usebibmacro{title}%
+  \newunit\newblock
+  \usebibmacro{byauthor}%
+  \newunit\newblock
+  \usebibmacro{in:}%
+  \usebibmacro{maintitle+booktitle}%
+  \setunit{\addcomma\space}%
+  \usebibmacro{byeditor+others}%
+  \newunit
+  \iffieldundef{maintitle}
+    {\usebibmacro{asa:bvolseries}}
+    {}%
+  \newunit\newblock
+  \usebibmacro{chapter+pages}%
+  \setunit{\addcomma\space}%
+  \printlist{location}%
+  \newunit\newblock
+  \printlist{organization}%
+  \setunit*{\addspace}%
+  \printlist{publisher}%
+  \newunit\newblock
+  \printfield{note}%
+  \newunit\newblock
+  \iftoggle{bbx:isbn}{\printfield{isbn}}{}%
+  \newunit\newblock
+  \usebibmacro{doi+eprint+url}%
+  \newunit\newblock
+  \usebibmacro{addendum+pubstate}%
+  \setunit{\bibpagerefpunct}\newblock
+  \usebibmacro{pageref}%
+  \newunit\newblock
+  \usebibmacro{finentry}}
+
+\DeclareBibliographyDriver{proceedings}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{editor+others}%
+  \setunit{\printdelim{nametitledelim}}\newblock
+  \usebibmacro{maintitle+title}%
+  \newunit\newblock
+  \usebibmacro{byeditor+others}%
+  \newunit
+  \iffieldundef{maintitle}
+    {\usebibmacro{asa:bvolseries}}
+    {}%
+  \newunit\newblock
+  \printlist{location}%
+  \setunit*{\addspace}%
+  \printlist{organization}%
+  \setunit*{\addspace}%
+  \printlist{publisher}%
+  \newunit\newblock
+  \printfield{note}%
+  \newunit\newblock
+  \iftoggle{bbx:isbn}{\printfield{isbn}}{}%
+  \newunit\newblock
+  \usebibmacro{doi+eprint+url}%
+  \newunit\newblock
+  \usebibmacro{addendum+pubstate}%
+  \setunit{\bibpagerefpunct}\newblock
+  \usebibmacro{pageref}%
+  \newunit\newblock
+  \usebibmacro{finentry}}
+
+\DeclareBibliographyDriver{collection}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{editor+others}%
+  \setunit{\printdelim{nametitledelim}}\newblock
+  \usebibmacro{maintitle+title}%
+  \newunit\newblock
+  \usebibmacro{byeditor+others}%
+  \newunit
+  \iffieldundef{maintitle}
+    {\usebibmacro{asa:bvolseries}}
+    {}%
+  \newunit\newblock
+  \printfield{note}%
+  \newunit\newblock
+  \usebibmacro{publisher+location+date}%
+  \newunit\newblock
+  \printfield{edition}%
+  \newunit\newblock
+  \iftoggle{bbx:isbn}{\printfield{isbn}}{}%
+  \newunit\newblock
+  \usebibmacro{doi+eprint+url}%
+  \newunit\newblock
+  \usebibmacro{addendum+pubstate}%
+  \setunit{\bibpagerefpunct}\newblock
+  \usebibmacro{pageref}%
+  \newunit\newblock
+  \usebibmacro{finentry}}
+
+%% ------------------------------------------------------------------
+%% Theses: "Ph.D. thesis"/"Master's thesis", italic title, school:
+%% address.
+%% ------------------------------------------------------------------
+\DeclareBibliographyDriver{thesis}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author}%
+  \setunit{\printdelim{nametitledelim}}\newblock
+  \usebibmacro{title}%
+  \newunit\newblock
+  \usebibmacro{byauthor}%
+  \newunit\newblock
+  \printfield{type}%
+  \newunit\newblock
+  \usebibmacro{institution+location+date}%
+  \newunit\newblock
+  \printfield{note}%
+  \newunit\newblock
+  \iftoggle{bbx:isbn}{\printfield{isbn}}{}%
+  \newunit\newblock
+  \usebibmacro{doi+eprint+url}%
+  \newunit\newblock
+  \usebibmacro{addendum+pubstate}%
+  \setunit{\bibpagerefpunct}\newblock
+  \usebibmacro{pageref}%
+  \newunit\newblock
+  \usebibmacro{finentry}}
+
+%% ------------------------------------------------------------------
+%% Technical reports: "Technical Report N. Institution, Address."
+%% ------------------------------------------------------------------
+\DeclareBibliographyDriver{report}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author}%
+  \setunit{\printdelim{nametitledelim}}\newblock
+  \usebibmacro{title}%
+  \newunit\newblock
+  \usebibmacro{byauthor}%
+  \newunit\newblock
+  \iffieldundef{type}
+    {\bibstring{techreport}}
+    {\printfield{type}}%
+  \setunit*{\nobreakspace}%
+  \printfield{number}%
+  \newunit\newblock
+  \usebibmacro{institution+location+date}%
+  \newunit\newblock
+  \printfield{note}%
+  \newunit\newblock
+  \iftoggle{bbx:isbn}{\printfield{isrn}}{}%
+  \newunit\newblock
+  \usebibmacro{doi+eprint+url}%
+  \newunit\newblock
+  \usebibmacro{addendum+pubstate}%
+  \setunit{\bibpagerefpunct}\newblock
+  \usebibmacro{pageref}%
+  \newunit\newblock
+  \usebibmacro{finentry}}
+
+%% ------------------------------------------------------------------
+%% misc / unpublished / booklet / manual: use the standard.bbx drivers
+%% as-is; only the title quoting (above) and year-without-parens
+%% (above) need to differ from plain authoryear, which is already
+%% handled globally.
+%% ------------------------------------------------------------------
+%% ==================================================================
+%% ASA 7th edition changes to the ASR base above
+%% ==================================================================
+
+% Up to 10 authors are listed; more than 10 -> first 7 + et al.
+% Year only (no months/seasons); no ISSN/ISBN, no database IDs, no
+% "visited on" dates. DOIs are printed, URLs only when there is no DOI.
+\ExecuteBibliographyOptions{%
+  maxbibnames=10,
+  minbibnames=7,
+  date=year,
+  labeldate=year,
+  isbn=false,
+  eprint=false,
+  doi=true,
+  url=true,
+  urldate=long,
+  dateabbrev=false,
+}
+
+% Undated items are "N.d.", never the access year.
+\DeclareLabeldate{%
+  \field{date}
+  \field{year}
+  \field{eventdate}
+  \field{origdate}
+  \literal{nodate}}
+
+\DefineBibliographyStrings{english}{%
+  bytranslator = {translated by},
+  pages        = {pp\adddot},
+}
+
+%% ------------------------------------------------------------------
+%% Names: "Last, First, and First Last" / "Last, First, First Last,
+%% and First Last". The comma before "and" is needed even with two
+%% names, because the first name is inverted. Names that are not
+%% inverted ("edited by A and B") keep the plain "and".
+%% ------------------------------------------------------------------
+\DeclareDelimFormat[bib,biblist]{finalnamedelim}{%
+  \ifboolexpr{
+    test {\ifnumgreater{\value{liststop}}{2}}
+    or test {\ifcurrentname{author}}
+    or (test {\ifcurrentname{editor}} and test {\ifnameundef{author}})
+  }
+    {\addcomma}
+    {}%
+  \addspace\bibstring{and}\space}
+
+%% ------------------------------------------------------------------
+%% Year only after the names: "Smith, John. 1990a."
+%% ------------------------------------------------------------------
+\renewbibmacro*{date+extradate}{%
+  \iffieldundef{labelyear}
+    {}
+    {\iffieldequalstr{labelyear}{nodate}
+       {\printtext{\bibsentence\bibstring{nodate}\printfield{extradate}}}
+       {\printtext{\printfield{labelyear}\printfield{extradate}}}}}
+
+%% ------------------------------------------------------------------
+%% Page ranges, abbreviated per ASA/Chicago: all digits below 100,
+%% otherwise at least two digits of the second number (884-99,
+%% 285-308, 1301-25).
+%% ------------------------------------------------------------------
+\setcounter{mincomprange}{100}
+\setcounter{mincompwidth}{10}
+\DeclareFieldFormat{pages}{\mkpageprefix[bookpagination]{\mkcomprange{#1}}}
+\DeclareFieldFormat[article,periodical]{pages}{\mkcomprange{#1}}
+\DeclareFieldFormat{asa:barepages}{\mkcomprange{#1}}
+
+%% ------------------------------------------------------------------
+%% Journal articles: "Journal Volume(Issue):Pages." -- no "In".
+%% ------------------------------------------------------------------
+\renewbibmacro*{journal+issuetitle}{%
+  \usebibmacro{journal}%
+  \setunit*{\addspace}%
+  \printfield{volume}%
+  \iffieldundef{number}
+    {}
+    {\printtext[parens]{\printfield{number}}}%
+  \iffieldundef{issue}
+    {}
+    {\iffieldundef{number}
+       {\printtext[parens]{\printfield{issue}}}
+       {}}%
+  \iffieldundef{pages}
+    {}
+    {\setunit*{\addcolon}%
+     \printfield{pages}}%
+  \newunit}
+
+%% ------------------------------------------------------------------
+%% Chapters / conference papers: "Pp. 23-45 in Booktitle, edited by
+%% ..." -- pages move in front of "in", so chapter+pages prints only
+%% the chapter number (if any).
+%% ------------------------------------------------------------------
+\renewbibmacro*{in:}{%
+  \ifentrytype{article}
+    {}
+    {\ifboolexpr{
+       (test {\ifentrytype{incollection}}
+        or test {\ifentrytype{inbook}}
+        or test {\ifentrytype{inproceedings}})
+       and not test {\iffieldundef{pages}}}
+       {\bibstring{pages}\addspace
+        \printfield[asa:barepages]{pages}\addspace
+        \bibstring{in}\intitlepunct}
+       {\printtext{\bibstring{in}\intitlepunct}}}}
+
+\renewbibmacro*{chapter+pages}{%
+  \printfield{chapter}%
+  \ifboolexpr{
+    test {\ifentrytype{incollection}}
+    or test {\ifentrytype{inbook}}
+    or test {\ifentrytype{inproceedings}}}
+    {}
+    {\setunit{\bibpagespunct}%
+     \printfield{pages}}%
+  \newunit}
+
+%% ------------------------------------------------------------------
+%% DOI as "doi:10.xxxx/yyyy" (not a doi.org link); a URL only for items that have no DOI and are
+%% not journal articles or books. The access date ("Retrieved December
+%% 1, 2026 (URL).") is given only when the item itself has no date.
+%% ------------------------------------------------------------------
+\DeclareFieldFormat{doi}{doi:{\urlstyle{same}\nolinkurl{#1}}}
+\DeclareFieldFormat{url}{{\urlstyle{same}\url{#1}}}
+\DeclareFieldFormat{urldate}{\bibstring{retrieved}\space#1}
+\NewBibliographyString{retrieved}
+\DefineBibliographyStrings{english}{retrieved = {retrieved}}
+
+\renewbibmacro*{doi+eprint+url}{%
+  \iffieldundef{doi}
+    {\ifboolexpr{
+       test {\ifentrytype{article}}
+       or test {\ifentrytype{book}}
+       or test {\ifentrytype{incollection}}
+       or test {\ifentrytype{inbook}}}
+       {}
+       {\ifboolexpr{test {\iffieldundef{urlyear}}
+                    or not test {\iffieldundef{year}}}
+          {\printfield{url}}
+          {\printurldate
+           \setunit{\addspace}%
+           \printtext[parens]{\printfield{url}}}}}
+    {\printfield{doi}}}
+
+\endinput

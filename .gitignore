@@ -2,10 +2,13 @@
 .Rhistory
 .RData
 .Ruserdata
-.csv
+*.csv
+!labels3.csv
+.dta
 .bib
 data
 clean_data
 embedded_data
 venv
+llm_results
 

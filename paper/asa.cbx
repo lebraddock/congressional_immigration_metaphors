@@ -1,0 +1,28 @@
+\ProvidesFile{asa.cbx}[2026/12/03 v1.0 ASA (7th ed.) citation style for biblatex]
+
+% In-text citations for the ASA Style Guide, 7th edition, companion to
+% asa.bbx:
+%
+%   \parencite{key}            (Bryson 1996)
+%   \parencite[884]{key}       (Bryson 1996:884)
+%   \parencite{a,b}            (Bobo and Licari 1989; Bryson 1996)
+%   \parencite{smith90,smith95} (Smith 1990, 1995)
+%   \textcite{key}             Bryson (1996)
+%
+% Three or more authors are always "et al.".
+
+\RequireCitationStyle{authoryear-comp}
+
+\ExecuteBibliographyOptions{%
+  maxcitenames=2,
+  mincitenames=1,
+  uniquename=false,
+  uniquelist=false,
+}
+
+% Page numbers: "1984:56", no space and no "p."
+\DeclareDelimFormat{postnotedelim}{\addcolon}
+\DeclareFieldFormat{postnote}{#1}
+\DeclareFieldFormat{multipostnote}{#1}
+
+\endinput
